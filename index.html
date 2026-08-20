@@ -2,505 +2,475 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudyHub | Grades 5–10</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-    --primary:#6366f1;
-    --secondary:#8b5cf6;
-    --bg:#f5f7ff;
-    --card:#ffffff;
-    --text:#172033;
-    --muted:#697386;
-    --border:#e5e7eb;
-    --success:#16a34a;
-    --danger:#dc2626;
+--primary:#6366f1;
+--secondary:#8b5cf6;
+--bg:#f5f7ff;
+--card:#fff;
+--text:#182033;
+--muted:#697386;
+--border:#e5e7eb;
+--green:#16a34a;
+--red:#dc2626;
+--yellow:#f59e0b;
 }
 
 body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    line-height:1.6;
-    transition:.25s;
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+transition:.25s;
 }
 
 body.dark{
-    --bg:#0d1020;
-    --card:#181c2d;
-    --text:#f5f7ff;
-    --muted:#aeb5c7;
-    --border:#30364b;
+--bg:#0d1020;
+--card:#191d30;
+--text:#f5f7ff;
+--muted:#aeb5c7;
+--border:#30364d;
 }
 
 header{
-    position:sticky;
-    top:0;
-    z-index:1000;
-    background:linear-gradient(135deg,#5b5ff7,#8b5cf6);
-    color:white;
-    box-shadow:0 5px 20px rgba(0,0,0,.15);
+position:sticky;
+top:0;
+z-index:1000;
+background:linear-gradient(135deg,#565cf4,#8b5cf6);
+color:white;
+box-shadow:0 5px 20px #0002;
 }
 
 .nav{
-    max-width:1250px;
-    margin:auto;
-    padding:17px 5%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
+max-width:1250px;
+margin:auto;
+padding:16px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
 }
 
 .logo{
-    font-size:28px;
-    font-weight:900;
+font-size:28px;
+font-weight:900;
 }
 
-.logo span{
-    color:#ffd166;
-}
+.logo span{color:#ffd166}
 
 .navlinks{
-    display:flex;
-    gap:20px;
+display:flex;
+gap:20px;
 }
 
 .navlinks a{
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.iconbtn{
+border:0;
+background:#ffffff22;
+color:white;
+padding:10px 13px;
+border-radius:10px;
+cursor:pointer;
+font-size:17px;
 }
 
 .hero{
-    padding:85px 6%;
-    background:linear-gradient(135deg,#eef0ff,#ffffff);
+padding:80px 6%;
+background:linear-gradient(135deg,#eef0ff,#fff);
 }
 
 .dark .hero{
-    background:linear-gradient(135deg,#171a32,#0d1020);
+background:linear-gradient(135deg,#171a32,#0d1020);
 }
 
-.hero-inner{
-    max-width:1200px;
-    margin:auto;
+.heroInner{
+max-width:1200px;
+margin:auto;
 }
 
 .hero h1{
-    font-size:57px;
-    line-height:1.08;
-    max-width:760px;
+font-size:58px;
+line-height:1.05;
+max-width:800px;
 }
 
-.hero h1 span{
-    color:var(--primary);
-}
+.hero h1 span{color:var(--primary)}
 
 .hero p{
-    max-width:720px;
-    color:var(--muted);
-    font-size:19px;
-    margin:20px 0;
+font-size:19px;
+color:var(--muted);
+max-width:720px;
+margin:20px 0 25px;
 }
 
 .container{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
+width:90%;
+max-width:1200px;
+margin:auto;
 }
 
 .section{
-    padding:60px 0;
+padding:55px 0;
 }
 
 .title{
-    font-size:34px;
-    margin-bottom:8px;
+font-size:34px;
+margin-bottom:7px;
 }
 
 .subtitle{
-    color:var(--muted);
-    margin-bottom:25px;
+color:var(--muted);
+margin-bottom:25px;
 }
 
 .btn{
-    border:none;
-    background:var(--primary);
-    color:white;
-    padding:12px 18px;
-    border-radius:11px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.2s;
+border:0;
+border-radius:11px;
+padding:12px 18px;
+background:var(--primary);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.2s;
 }
 
 .btn:hover{
-    transform:translateY(-2px);
-    opacity:.9;
+transform:translateY(-2px);
+opacity:.9;
 }
 
 .btn.secondary{
-    background:#e8eaff;
-    color:#4f46e5;
+background:#e9eaff;
+color:#4f46e5;
 }
 
 .dark .btn.secondary{
-    background:#2b3048;
-    color:white;
+background:#292e49;
+color:white;
 }
 
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
+.btn.yellow{background:var(--yellow);color:#222}
+
 .stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-    gap:15px;
-    margin-top:-30px;
-    position:relative;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:15px;
+margin-top:-30px;
+position:relative;
 }
 
 .stat{
-    background:var(--card);
-    border-radius:18px;
-    padding:20px;
-    text-align:center;
-    box-shadow:0 7px 25px rgba(20,30,60,.08);
+background:var(--card);
+padding:20px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 7px 25px #16213d12;
 }
 
 .stat strong{
-    display:block;
-    font-size:30px;
-    color:var(--primary);
+display:block;
+font-size:30px;
+color:var(--primary);
 }
 
 .search{
-    width:100%;
-    padding:16px;
-    border:2px solid var(--border);
-    border-radius:14px;
-    background:var(--card);
-    color:var(--text);
-    font-size:16px;
-    outline:none;
-    margin-bottom:25px;
+width:100%;
+padding:16px;
+border:2px solid var(--border);
+border-radius:14px;
+background:var(--card);
+color:var(--text);
+font-size:16px;
+outline:0;
+margin-bottom:25px;
 }
 
-.search:focus{
-    border-color:var(--primary);
+.gradeGrid,
+.subjectGrid,
+.chapterGrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:17px;
 }
 
-.grade-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:18px;
+.gradeCard,
+.subjectCard,
+.chapterCard{
+background:var(--card);
+padding:23px;
+border-radius:19px;
+border:2px solid transparent;
+box-shadow:0 7px 25px #16213d10;
+transition:.2s;
 }
 
-.grade-card{
-    background:var(--card);
-    padding:25px;
-    border-radius:20px;
-    box-shadow:0 7px 25px rgba(20,30,60,.08);
-    cursor:pointer;
-    border:2px solid transparent;
-    transition:.2s;
+.gradeCard{
+cursor:pointer;
 }
 
-.grade-card:hover{
-    transform:translateY(-5px);
-    border-color:var(--primary);
+.gradeCard:hover,
+.subjectCard:hover,
+.chapterCard:hover{
+transform:translateY(-4px);
+border-color:var(--primary);
 }
 
-.grade-number{
-    font-size:38px;
-    font-weight:900;
-    color:var(--primary);
+.gradeNumber{
+font-size:40px;
+font-weight:900;
+color:var(--primary);
 }
 
-.subject-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:18px;
+.subjectIcon{
+font-size:40px;
 }
 
-.subject-card{
-    background:var(--card);
-    padding:25px;
-    border-radius:20px;
-    box-shadow:0 7px 25px rgba(20,30,60,.08);
-    cursor:pointer;
-    transition:.2s;
+.subjectCard p,
+.chapterCard p{
+color:var(--muted);
 }
 
-.subject-card:hover{
-    transform:translateY(-5px);
-}
-
-.subject-icon{
-    font-size:40px;
-}
-
-.subject-card h3{
-    margin-top:8px;
-}
-
-.subject-card p{
-    color:var(--muted);
-}
-
-.chapter-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:15px;
-}
-
-.chapter-card{
-    background:var(--card);
-    padding:20px;
-    border-radius:17px;
-    border:1px solid var(--border);
-}
-
-.chapter-card h3{
-    margin-bottom:7px;
-}
-
-.chapter-card p{
-    color:var(--muted);
-    font-size:14px;
-}
-
-.chapter-card .btn{
-    margin-top:12px;
+.chapterCard .btn{
+margin-top:13px;
 }
 
 .selection{
-    background:linear-gradient(135deg,#171a35,#292d59);
-    color:white;
-    padding:28px;
-    border-radius:22px;
-    margin-bottom:30px;
+background:linear-gradient(135deg,#171a35,#2c3163);
+color:white;
+padding:27px;
+border-radius:22px;
+margin-bottom:28px;
 }
 
-.selection span{
-    color:#c7c9ff;
+.selection span{color:#c7caff}
+
+.noteBox,
+.quizBox,
+.progressBox,
+.practiceBox{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+box-shadow:0 7px 25px #16213d10;
 }
 
-.notes{
-    background:var(--card);
-    padding:30px;
-    border-radius:20px;
-    box-shadow:0 7px 25px rgba(20,30,60,.08);
+.noteBox h2{
+margin-bottom:15px;
 }
 
-.notes h2{
-    margin-bottom:15px;
+.noteBox h3{
+margin-top:20px;
 }
 
-.notes h3{
-    margin-top:20px;
+.noteBox p{
+color:var(--muted);
+margin:8px 0;
 }
 
-.notes p{
-    color:var(--muted);
-    margin-top:7px;
+.noteBox ul{
+margin:10px 0 0 20px;
+color:var(--muted);
 }
 
-.notes ul{
-    margin:10px 0 0 20px;
-    color:var(--muted);
+.formula{
+background:#eef0ff;
+color:#4338ca;
+padding:15px;
+border-radius:12px;
+font-weight:bold;
+margin:15px 0;
 }
 
-.quiz{
-    background:var(--card);
-    padding:30px;
-    border-radius:20px;
-    box-shadow:0 7px 25px rgba(20,30,60,.08);
+.dark .formula{
+background:#292e49;
+color:#c7caff;
 }
 
-.question{
-    font-size:21px;
-    font-weight:bold;
-    margin-bottom:20px;
+.quizQuestion{
+font-size:21px;
+font-weight:bold;
+margin-bottom:18px;
 }
 
 .answer{
-    display:block;
-    width:100%;
-    text-align:left;
-    padding:14px;
-    margin:8px 0;
-    border-radius:11px;
-    border:1px solid var(--border);
-    background:var(--bg);
-    color:var(--text);
-    cursor:pointer;
+display:block;
+width:100%;
+text-align:left;
+padding:14px;
+margin:8px 0;
+border:1px solid var(--border);
+border-radius:11px;
+background:var(--bg);
+color:var(--text);
+cursor:pointer;
 }
 
-.answer:hover{
-    border-color:var(--primary);
-}
+.answer:hover{border-color:var(--primary)}
 
 .correct{
-    background:#dcfce7!important;
-    border-color:var(--success)!important;
-    color:#166534!important;
+background:#dcfce7!important;
+color:#166534!important;
+border-color:var(--green)!important;
 }
 
 .wrong{
-    background:#fee2e2!important;
-    border-color:var(--danger)!important;
-    color:#991b1b!important;
+background:#fee2e2!important;
+color:#991b1b!important;
+border-color:var(--red)!important;
 }
 
-.progress-box{
-    background:var(--card);
-    padding:28px;
-    border-radius:20px;
-    box-shadow:0 7px 25px rgba(20,30,60,.08);
+.progressTrack{
+height:17px;
+background:var(--border);
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
 }
 
-.progress-track{
-    height:17px;
-    width:100%;
-    background:var(--border);
-    border-radius:20px;
-    overflow:hidden;
-    margin:15px 0;
+.progressFill{
+height:100%;
+width:0;
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+transition:.4s;
 }
 
-.progress-fill{
-    height:100%;
-    width:0%;
-    background:linear-gradient(90deg,var(--primary),var(--secondary));
-    transition:.4s;
+.xp{
+font-size:22px;
+font-weight:bold;
 }
 
 .assistant{
-    background:linear-gradient(135deg,#15182f,#2b2f60);
-    color:white;
-    padding:35px;
-    border-radius:24px;
+background:linear-gradient(135deg,#15182f,#2d3267);
+color:white;
+padding:32px;
+border-radius:24px;
 }
 
 .chat{
-    background:white;
-    color:#172033;
-    border-radius:16px;
-    padding:20px;
-    margin-top:20px;
+background:white;
+color:#182033;
+padding:20px;
+border-radius:16px;
+margin-top:20px;
 }
 
 .messages{
-    max-height:280px;
-    overflow:auto;
-    margin-bottom:15px;
+height:260px;
+overflow:auto;
+margin-bottom:15px;
 }
 
 .message{
-    padding:11px 14px;
-    border-radius:12px;
-    margin:8px 0;
+padding:11px 14px;
+border-radius:12px;
+margin:8px 0;
 }
 
-.user{
-    background:#e0e7ff;
-    text-align:right;
+.userMsg{
+background:#e0e7ff;
+text-align:right;
 }
 
-.bot{
-    background:#f3f4f6;
+.botMsg{
+background:#f3f4f6;
 }
 
-.chat-input{
-    width:75%;
-    padding:13px;
-    border:1px solid #ddd;
-    border-radius:10px;
+.chatInput{
+width:75%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:10px;
 }
 
-footer{
-    margin-top:60px;
-    padding:35px;
-    text-align:center;
-    background:#101321;
-    color:#cbd0df;
+.badges{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px;
 }
 
-.created{
-    font-size:12px;
-    color:#8991a8;
-    margin-top:5px;
+.badge{
+background:#fff7ed;
+color:#c2410c;
+padding:7px 11px;
+border-radius:20px;
+font-size:13px;
+font-weight:bold;
 }
 
-.hidden{
-    display:none!important;
+.dark .badge{
+background:#3b2a1b;
+color:#fdba74;
 }
 
 .modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.65);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
-    z-index:2000;
+position:fixed;
+inset:0;
+background:#000b;
+z-index:2000;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
 
-.modal-box{
-    background:var(--card);
-    color:var(--text);
-    padding:30px;
-    border-radius:20px;
-    width:100%;
-    max-width:750px;
-    max-height:85vh;
-    overflow:auto;
+.modalBox{
+background:var(--card);
+color:var(--text);
+padding:30px;
+border-radius:20px;
+width:100%;
+max-width:750px;
+max-height:85vh;
+overflow:auto;
 }
 
 .close{
-    float:right;
-    cursor:pointer;
-    font-size:25px;
+float:right;
+font-size:25px;
+cursor:pointer;
+}
+
+.hidden{display:none!important}
+
+footer{
+margin-top:60px;
+background:#101321;
+color:#cbd0df;
+text-align:center;
+padding:35px;
+}
+
+.created{
+font-size:12px;
+color:#8991a8;
+margin-top:5px;
 }
 
 @media(max-width:700px){
-
-    .navlinks{
-        display:none;
-    }
-
-    .hero h1{
-        font-size:40px;
-    }
-
-    .hero{
-        padding:60px 6%;
-    }
-
-    .chat-input{
-        width:100%;
-        margin-bottom:8px;
-    }
-
+.navlinks{display:none}
+.hero h1{font-size:40px}
+.hero{padding:60px 6%}
+.chatInput{width:100%;margin-bottom:8px}
 }
-
 </style>
 </head>
 
-
 <body>
 
-
 <header>
-
 <div class="nav">
 
 <div class="logo">
@@ -512,43 +482,40 @@ Study<span>Hub</span> 📚
 <a href="#subjects">Subjects</a>
 <a href="#chapters">Chapters</a>
 <a href="#quiz">Quiz</a>
-<a href="#assistant">Assistant</a>
+<a href="#progress">Progress</a>
 </div>
 
-<button class="btn secondary" onclick="toggleDark()">
-🌙
-</button>
+<button class="iconbtn" onclick="toggleDark()">🌙</button>
 
 </div>
-
 </header>
 
 
 <section class="hero">
 
-<div class="hero-inner">
+<div class="heroInner">
 
 <h1>
-Everything you need to
-<span>study smarter.</span>
+Study smarter.
+<br>
+<span>Achieve more.</span>
 </h1>
 
 <p>
-StudyHub is a learning platform for students from
-Grade 5 to Grade 10 — with notes, chapters, quizzes,
-practice and study tools in one place.
+A learning platform for students from Grade 5 to Grade 10.
+Choose your grade, learn chapters, practise questions,
+take quizzes and track your progress.
 </p>
 
-<button class="btn" onclick="scrollToId('grades')">
-Choose Your Grade 🚀
+<button class="btn" onclick="go('grades')">
+Start Learning 🚀
 </button>
 
-<button class="btn secondary" onclick="scrollToId('quiz')">
+<button class="btn secondary" onclick="go('quiz')">
 Take a Quiz 🧠
 </button>
 
 </div>
-
 </section>
 
 
@@ -557,223 +524,207 @@ Take a Quiz 🧠
 <div class="stats">
 
 <div class="stat">
-<strong>6</strong>
+<strong>5–10</strong>
 Grades
 </div>
 
 <div class="stat">
-<strong>5+</strong>
+<strong>5</strong>
 Subjects
 </div>
 
 <div class="stat">
-<strong>50+</strong>
-Topics
+<strong id="chapterCount">0</strong>
+Chapters
 </div>
 
 <div class="stat">
-<strong id="completedNumber">0</strong>
+<strong id="completedCount">0</strong>
 Completed
 </div>
 
+<div class="stat">
+<strong id="xpDisplay">0</strong>
+XP
 </div>
 
 </div>
+</div>
 
-
-<!-- GRADES -->
 
 <section class="section" id="grades">
 
 <div class="container">
 
-<h2 class="title">
-🎓 Choose Your Grade
-</h2>
+<h2 class="title">🎓 Choose Your Grade</h2>
 
 <p class="subtitle">
-Start by selecting your grade.
+Pick a grade to unlock its learning area.
 </p>
 
 <input
 class="search"
 id="search"
-placeholder="🔎 Search a grade, subject or chapter..."
-oninput="searchEverything()"
+placeholder="🔎 Search grades, subjects or chapters..."
+oninput="searchSite()"
 >
 
+<div class="gradeGrid">
 
-<div class="grade-grid">
-
-<div class="grade-card searchable" onclick="selectGrade(5)">
-<div class="grade-number">5</div>
+<div class="gradeCard searchable" onclick="chooseGrade(5)">
+<div class="gradeNumber">5</div>
 <h3>Grade 5</h3>
-<p>Build strong foundations.</p>
+<p>Build your foundations.</p>
 </div>
 
-<div class="grade-card searchable" onclick="selectGrade(6)">
-<div class="grade-number">6</div>
+<div class="gradeCard searchable" onclick="chooseGrade(6)">
+<div class="gradeNumber">6</div>
 <h3>Grade 6</h3>
-<p>Explore new concepts.</p>
+<p>Explore new ideas.</p>
 </div>
 
-<div class="grade-card searchable" onclick="selectGrade(7)">
-<div class="grade-number">7</div>
+<div class="gradeCard searchable" onclick="chooseGrade(7)">
+<div class="gradeNumber">7</div>
 <h3>Grade 7</h3>
-<p>Develop deeper understanding.</p>
+<p>Strengthen your knowledge.</p>
 </div>
 
-<div class="grade-card searchable" onclick="selectGrade(8)">
-<div class="grade-number">8</div>
+<div class="gradeCard searchable" onclick="chooseGrade(8)">
+<div class="gradeNumber">8</div>
 <h3>Grade 8</h3>
-<p>Strengthen your skills.</p>
+<p>Build stronger skills.</p>
 </div>
 
-<div class="grade-card searchable" onclick="selectGrade(9)">
-<div class="grade-number">9</div>
+<div class="gradeCard searchable" onclick="chooseGrade(9)">
+<div class="gradeNumber">9</div>
 <h3>Grade 9</h3>
 <p>Master secondary concepts.</p>
 </div>
 
-<div class="grade-card searchable" onclick="selectGrade(10)">
-<div class="grade-number">10</div>
+<div class="gradeCard searchable" onclick="chooseGrade(10)">
+<div class="gradeNumber">10</div>
 <h3>Grade 10</h3>
-<p>Prepare for important exams.</p>
+<p>Prepare for exams.</p>
 </div>
 
 </div>
-
 </div>
-
 </section>
 
-
-<!-- SUBJECTS -->
 
 <section class="section" id="subjects">
 
 <div class="container">
 
 <div class="selection">
-
 <h2>
-Current selection:
-<span id="selectionText">
-Choose a grade
-</span>
+Selected:
+<span id="selectedText">Choose a grade first</span>
 </h2>
-
 <p>
-Then select a subject to explore its chapters.
+Now choose a subject.
 </p>
-
 </div>
 
+<h2 class="title">📚 Subjects</h2>
+<p class="subtitle">Available learning areas.</p>
 
-<h2 class="title">
-📚 Subjects
-</h2>
-
-<p class="subtitle">
-Subjects available for your selected grade.
-</p>
-
-
-<div class="subject-grid" id="subjectGrid">
+<div class="subjectGrid" id="subjectGrid"></div>
 
 </div>
-
-</div>
-
 </section>
 
-
-<!-- CHAPTERS -->
 
 <section class="section" id="chapters">
 
 <div class="container">
 
-<h2 class="title">
-📖 Chapters
-</h2>
+<h2 class="title">📖 Chapters</h2>
 
 <p class="subtitle" id="chapterSubtitle">
-Choose a grade and subject first.
+Choose a grade and subject.
 </p>
 
-<div class="chapter-grid" id="chapterGrid">
+<div class="chapterGrid" id="chapterGrid">
 
-<div class="chapter-card">
-
+<div class="chapterCard">
 <h3>👆 Start here</h3>
-
 <p>
-Select a grade and subject above to see the
-available chapters.
+Choose your grade and subject above.
 </p>
-
 </div>
 
 </div>
 
 </div>
-
 </section>
 
-
-<!-- NOTES -->
 
 <section class="section">
 
 <div class="container">
 
-<div class="notes" id="notesArea">
+<div class="noteBox" id="notes">
 
-<h2>
-📝 Study Notes
-</h2>
+<h2>📝 Study Notes</h2>
 
 <p>
-Select a chapter to open its notes.
+Choose a chapter to begin learning.
 </p>
 
 </div>
 
 </div>
-
 </section>
 
 
-<!-- QUIZ -->
+<section class="section" id="practice">
+
+<div class="container">
+
+<h2 class="title">✍️ Practice Mode</h2>
+
+<p class="subtitle">
+Try questions without the pressure of a timed test.
+</p>
+
+<div class="practiceBox" id="practiceBox">
+
+<h3>Practice makes progress.</h3>
+
+<p style="color:var(--muted);margin:10px 0 20px">
+Select a chapter to generate a practice question.
+</p>
+
+<button class="btn" onclick="generatePractice()">
+Generate Question
+</button>
+
+</div>
+
+</div>
+</section>
+
 
 <section class="section" id="quiz">
 
 <div class="container">
 
-<h2 class="title">
-🧠 Quick Quiz
-</h2>
+<h2 class="title">🧠 StudyHub Quiz</h2>
 
 <p class="subtitle">
-Test your knowledge.
+Test your knowledge and earn XP.
 </p>
 
-<div class="quiz">
+<div class="quizBox">
 
-<div id="quizArea">
+<div id="quizArea"></div>
 
-<div class="question">
-Select a grade above to start a quiz.
-</div>
-
-</div>
-
-<div id="quizScore"></div>
+<div id="quizScore" class="xp"></div>
 
 <button
 class="btn hidden"
-id="nextQuiz"
+id="nextBtn"
 onclick="nextQuestion()">
 Next Question →
 </button>
@@ -781,65 +732,55 @@ Next Question →
 </div>
 
 </div>
-
 </section>
 
 
-<!-- PROGRESS -->
-
-<section class="section">
+<section class="section" id="progress">
 
 <div class="container">
 
-<h2 class="title">
-📊 Your Progress
-</h2>
+<h2 class="title">📊 Your Progress</h2>
 
-<div class="progress-box">
+<div class="progressBox">
 
-<h3>
-Keep going! 🔥
-</h3>
-
-<p>
-Complete chapters to track your progress.
-</p>
-
-<div class="progress-track">
-
-<div
-class="progress-fill"
-id="progressFill">
+<div class="xp">
+🏆 Level <span id="level">1</span>
 </div>
 
+<p style="color:var(--muted)">
+Earn XP by completing chapters and quizzes.
+</p>
+
+<div class="progressTrack">
+<div class="progressFill" id="progressFill"></div>
 </div>
 
 <strong id="progressText">
-0% completed
+0 XP
 </strong>
 
-<br><br>
+<div class="badges">
 
-<button
-class="btn"
-onclick="completeChapter()">
+<div class="badge">🌟 Beginner</div>
+<div class="badge">📚 Learner</div>
+<div class="badge">🔥 Keep Going</div>
+
+</div>
+
+<br>
+
+<button class="btn green" onclick="completeCurrent()">
 ✓ Complete Chapter
 </button>
 
-<button
-class="btn secondary"
-onclick="resetProgress()">
-Reset
+<button class="btn secondary" onclick="resetData()">
+Reset Progress
 </button>
 
 </div>
-
 </div>
-
 </section>
 
-
-<!-- ASSISTANT -->
 
 <section class="section" id="assistant">
 
@@ -847,38 +788,32 @@ Reset
 
 <div class="assistant">
 
-<h2>
-🤖 Study Assistant
-</h2>
+<h2>🤖 Study Assistant</h2>
 
 <p>
-Ask a question about something you're studying.
+Ask StudyHub for a simple explanation or study tip.
 </p>
 
 <div class="chat">
 
-<div
-class="messages"
-id="messages">
+<div class="messages" id="messages">
 
-<div class="message bot">
-👋 Hey! I'm your StudyHub Assistant.
-Ask me about Maths, Science, Social Science or French.
+<div class="message botMsg">
+👋 Hey! I'm StudyHub Assistant.
+Ask me about Maths, Science, Social Science,
+English or French.
 </div>
 
 </div>
-
 
 <input
-class="chat-input"
+class="chatInput"
 id="chatInput"
 placeholder="Example: Explain acceleration"
-onkeydown="if(event.key==='Enter') askAssistant()"
+onkeydown="if(event.key==='Enter')askAssistant()"
 >
 
-<button
-class="btn"
-onclick="askAssistant()">
+<button class="btn" onclick="askAssistant()">
 Ask 🤖
 </button>
 
@@ -887,7 +822,6 @@ Ask 🤖
 </div>
 
 </div>
-
 </section>
 
 
@@ -895,9 +829,7 @@ Ask 🤖
 
 <strong>StudyHub 📚</strong>
 
-<p>
-Learn smarter. Learn better.
-</p>
+<p>Learn smarter. Learn better.</p>
 
 <div class="created">
 Created by Adwaith
@@ -906,17 +838,11 @@ Created by Adwaith
 </footer>
 
 
-<div
-class="modal hidden"
-id="modal">
+<div class="modal hidden" id="modal">
 
-<div class="modal-box">
+<div class="modalBox">
 
-<span
-class="close"
-onclick="closeModal()">
-×
-</span>
+<span class="close" onclick="closeModal()">×</span>
 
 <div id="modalContent"></div>
 
@@ -927,25 +853,22 @@ onclick="closeModal()">
 
 <script>
 
-
 /* =========================
-   DATA
+DATA
 ========================= */
 
 const subjects={
-
 Maths:{
 icon:"🧮",
 description:"Numbers, algebra, geometry and problem solving.",
 chapters:[
 "Number Systems",
-"Algebra",
 "Fractions & Decimals",
+"Algebra",
 "Linear Equations",
 "Geometry",
 "Triangles",
 "Quadrilaterals",
-"Circles",
 "Mensuration",
 "Statistics",
 "Probability"
@@ -954,11 +877,11 @@ chapters:[
 
 Science:{
 icon:"🔬",
-description:"Explore Physics, Chemistry and Biology.",
+description:"Physics, Chemistry, Biology and the world around us.",
 chapters:[
 "Living Things",
 "Cells",
-"Materials",
+"Matter",
 "Atoms & Molecules",
 "Motion",
 "Force",
@@ -978,25 +901,24 @@ chapters:[
 "Geography",
 "Resources",
 "Climate",
-"Democracy",
 "Government",
+"Democracy",
 "Economics",
 "Maps",
-"Industries",
-"Citizenship"
+"Industries"
 ]
 },
 
 English:{
-icon:"📚",
-description:"Grammar, reading, writing and literature.",
+icon:"📖",
+description:"Grammar, vocabulary, writing and comprehension.",
 chapters:[
 "Grammar",
 "Tenses",
 "Parts of Speech",
-"Writing",
-"Comprehension",
 "Vocabulary",
+"Comprehension",
+"Writing",
 "Literature",
 "Creative Writing"
 ]
@@ -1016,248 +938,591 @@ chapters:[
 "Conjugation"
 ]
 }
-
 };
 
 
 /* =========================
-   NOTES
+NOTES DATABASE
 ========================= */
 
 const notes={
 
-"Motion":`
-<h2>⚡ Motion</h2>
-
-<h3>What is motion?</h3>
-
+"Number Systems":`
+<h2>🧮 Number Systems</h2>
 <p>
-An object is said to be in motion when its position
-changes with respect to a reference point over time.
+Numbers are used to represent quantities and measurements.
+Different sets of numbers are useful for different situations.
 </p>
-
-<h3>Speed</h3>
-
+<h3>Natural Numbers</h3>
 <p>
-Speed = Distance ÷ Time
+Counting numbers such as 1, 2, 3 and so on.
 </p>
-
-<h3>Velocity</h3>
-
+<h3>Whole Numbers</h3>
 <p>
-Velocity describes speed together with direction.
+Natural numbers together with zero.
 </p>
-
-<h3>Acceleration</h3>
-
+<h3>Integers</h3>
 <p>
-Acceleration is the rate at which velocity changes.
+Positive numbers, negative numbers and zero.
 </p>
-
+<h3>Rational Numbers</h3>
 <p>
-Acceleration = Change in velocity ÷ Time
+Numbers that can be written as p/q, where p and q are integers
+and q is not zero.
 </p>
+`,
 
-<h3>Example</h3>
-
+"Fractions & Decimals":`
+<h2>🔢 Fractions & Decimals</h2>
+<h3>Fraction</h3>
 <p>
-If velocity changes from 10 m/s to 20 m/s in 5 seconds:
+A fraction represents a part of a whole.
+The numerator is above the line and the denominator below it.
 </p>
-
+<h3>Decimal</h3>
 <p>
-Acceleration = (20 − 10) ÷ 5 = 2 m/s²
+Decimals represent numbers using place values such as tenths,
+hundredths and thousandths.
+</p>
+<h3>Tip</h3>
+<p>
+To convert a fraction to a decimal, divide the numerator by
+the denominator.
 </p>
 `,
 
 "Algebra":`
 <h2>✏️ Algebra</h2>
-
 <p>
-Algebra uses letters and symbols to represent numbers
-and quantities.
+Algebra uses letters to represent unknown or changing values.
 </p>
-
 <h3>Important identities</h3>
-
-<p>
-(a + b)² = a² + 2ab + b²
-</p>
-
-<p>
-(a − b)² = a² − 2ab + b²
-</p>
-
-<p>
-(a + b)(a − b) = a² − b²
-</p>
-
+<div class="formula">
+(a+b)² = a² + 2ab + b²
+</div>
+<div class="formula">
+(a-b)² = a² - 2ab + b²
+</div>
+<div class="formula">
+(a+b)(a-b) = a² - b²
+</div>
 <h3>Tip</h3>
-
 <p>
-Look for common factors before expanding complicated
-expressions.
+Look for common factors before expanding expressions.
+</p>
+`,
+
+"Linear Equations":`
+<h2>📈 Linear Equations</h2>
+<p>
+A linear equation contains a variable whose highest power is 1.
+</p>
+<div class="formula">
+ax + b = c
+</div>
+<p>
+The goal is to isolate the variable while keeping both sides
+of the equation balanced.
 </p>
 `,
 
 "Geometry":`
 <h2>📐 Geometry</h2>
-
+<h3>Angles</h3>
+<p>
+A straight angle is 180° and a full turn is 360°.
+</p>
 <h3>Triangles</h3>
-
 <p>
-The interior angles of a triangle add up to 180°.
+The interior angles of a triangle add to 180°.
 </p>
-
 <h3>Quadrilaterals</h3>
-
 <p>
-The interior angles of a quadrilateral add up to 360°.
+The interior angles of a quadrilateral add to 360°.
 </p>
-
-<h3>Tip</h3>
-
 <p>
-Always draw a clear diagram when solving geometry problems.
+A diagram is often the most useful first step in a geometry problem.
 </p>
+`,
+
+"Triangles":`
+<h2>🔺 Triangles</h2>
+<p>
+A triangle has three sides and three interior angles.
+</p>
+<div class="formula">
+Angle 1 + Angle 2 + Angle 3 = 180°
+</div>
+<h3>Types</h3>
+<ul>
+<li>Equilateral</li>
+<li>Isosceles</li>
+<li>Scalene</li>
+<li>Right-angled</li>
+</ul>
 `,
 
 "Statistics":`
 <h2>📊 Statistics</h2>
-
 <h3>Mean</h3>
-
-<p>
-Mean = Sum of observations ÷ Number of observations.
-</p>
-
+<div class="formula">
+Mean = Sum of observations ÷ Number of observations
+</div>
 <h3>Median</h3>
-
 <p>
-Arrange the values in order and identify the middle value.
+Arrange the values in order and find the middle value.
 </p>
-
 <h3>Mode</h3>
-
 <p>
-The mode is the value occurring most frequently.
+The value occurring most frequently.
+</p>
+`,
+
+"Probability":`
+<h2>🎲 Probability</h2>
+<p>
+Probability describes how likely an event is to happen.
+</p>
+<div class="formula">
+Probability = Favourable outcomes ÷ Total outcomes
+</div>
+<p>
+A probability lies between 0 and 1.
+</p>
+`,
+
+"Motion":`
+<h2>⚡ Motion</h2>
+<h3>Speed</h3>
+<div class="formula">
+Speed = Distance ÷ Time
+</div>
+<h3>Velocity</h3>
+<p>
+Velocity describes speed together with direction.
+</p>
+<h3>Acceleration</h3>
+<div class="formula">
+Acceleration = Change in velocity ÷ Time
+</div>
+<h3>Example</h3>
+<p>
+Velocity changes from 10 m/s to 20 m/s in 5 seconds.
+</p>
+<div class="formula">
+a = (20−10) ÷ 5 = 2 m/s²
+</div>
+`,
+
+"Force":`
+<h2>🧲 Force</h2>
+<p>
+A force is a push or pull that can change an object's motion
+or shape.
+</p>
+<h3>Newton's Laws</h3>
+<p>
+Newton's laws describe relationships between force, mass
+and motion.
+</p>
+`,
+
+"Work & Energy":`
+<h2>⚙️ Work & Energy</h2>
+<p>
+Work is done when a force causes displacement in the direction
+of the force.
+</p>
+<div class="formula">
+Work = Force × Displacement
+</div>
+<p>
+Energy is the capacity to do work.
 </p>
 `,
 
 "Cells":`
 <h2>🧬 Cells</h2>
-
 <p>
-The cell is the basic structural and functional unit
-of living organisms.
+The cell is the basic structural and functional unit of life.
 </p>
-
 <h3>Nucleus</h3>
-
 <p>
-The nucleus contains genetic material and helps control
-cell activities.
+Contains genetic material and helps control cell activities.
 </p>
-
 <h3>Cell membrane</h3>
-
 <p>
-The cell membrane controls movement of substances into
-and out of the cell.
+Controls movement of substances into and out of the cell.
+</p>
+<h3>Cytoplasm</h3>
+<p>
+The region where many cellular reactions take place.
 </p>
 `,
 
-"Force":`
-<h2>🧲 Force</h2>
-
+"Matter":`
+<h2>🧪 Matter</h2>
 <p>
-Force is a push or pull that can change an object's
-motion or shape.
+Matter is anything that has mass and occupies space.
 </p>
-
-<h3>Newton's laws</h3>
-
+<h3>Common states</h3>
+<ul>
+<li>Solid</li>
+<li>Liquid</li>
+<li>Gas</li>
+</ul>
 <p>
-Newton's laws describe important relationships between
-force, motion and interactions.
+Heating or cooling can cause changes of state.
+</p>
+`,
+
+"Sound":`
+<h2>🔊 Sound</h2>
+<p>
+Sound is produced by vibrating objects and requires a medium
+to travel through.
+</p>
+<h3>Key idea</h3>
+<p>
+Different frequencies produce different pitches.
+</p>
+`,
+
+"Light":`
+<h2>💡 Light</h2>
+<p>
+Light allows us to see objects and can travel through a vacuum.
+</p>
+<h3>Reflection</h3>
+<p>
+Reflection occurs when light bounces from a surface.
+</p>
+`,
+
+"Electricity":`
+<h2>⚡ Electricity</h2>
+<p>
+Electric current is the flow of electric charge.
+</p>
+<h3>Circuit</h3>
+<p>
+A complete conducting path allows current to flow.
+</p>
+`,
+
+"Environment":`
+<h2>🌱 Environment</h2>
+<p>
+The environment includes living organisms and the non-living
+conditions around them.
+</p>
+<p>
+Reducing waste, conserving resources and protecting habitats
+help maintain healthy ecosystems.
+</p>
+`,
+
+"Resources":`
+<h2>🌎 Resources</h2>
+<p>
+Resources are materials or features that people can use.
+</p>
+<ul>
+<li>Water</li>
+<li>Soil</li>
+<li>Forests</li>
+<li>Minerals</li>
+<li>Energy resources</li>
+</ul>
+`,
+
+"Climate":`
+<h2>🌦️ Climate</h2>
+<p>
+Climate describes the long-term pattern of weather in a region.
+</p>
+<p>
+Temperature, rainfall, winds and location all influence climate.
+</p>
+`,
+
+"Government":`
+<h2>🏛️ Government</h2>
+<p>
+Governments make decisions, create laws and provide public
+services.
+</p>
+<p>
+Different political systems organize government in different ways.
+</p>
+`,
+
+"Democracy":`
+<h2>🗳️ Democracy</h2>
+<p>
+Democracy is a system in which people participate in choosing
+their representatives and influencing public decisions.
+</p>
+`,
+
+"Economics":`
+<h2>💰 Economics</h2>
+<p>
+Economics studies how people and societies use limited resources
+to satisfy needs and wants.
+</p>
+`,
+
+"Grammar":`
+<h2>📖 English Grammar</h2>
+<p>
+Grammar describes how words and sentences are structured.
+</p>
+<h3>Main areas</h3>
+<ul>
+<li>Nouns</li>
+<li>Pronouns</li>
+<li>Verbs</li>
+<li>Adjectives</li>
+<li>Adverbs</li>
+<li>Prepositions</li>
+<li>Conjunctions</li>
+</ul>
+`,
+
+"Tenses":`
+<h2>⏰ Tenses</h2>
+<p>
+Tenses help show when an action happens.
+</p>
+<ul>
+<li>Present</li>
+<li>Past</li>
+<li>Future</li>
+</ul>
+`,
+
+"Vocabulary":`
+<h2>🧠 Vocabulary</h2>
+<p>
+Vocabulary is the collection of words a person knows and uses.
+</p>
+<p>
+Learn new words by understanding them in context rather than
+memorizing isolated definitions.
+</p>
+`,
+
+"Writing":`
+<h2>✍️ Writing</h2>
+<p>
+Strong writing usually has a clear beginning, organized ideas,
+supporting details and a suitable conclusion.
+</p>
+`,
+
+"Articles":`
+<h2>🇫🇷 French Articles</h2>
+<p>
+French nouns can use definite and indefinite articles.
+</p>
+<ul>
+<li>le</li>
+<li>la</li>
+<li>les</li>
+<li>un</li>
+<li>une</li>
+<li>des</li>
+</ul>
+`,
+
+"Possessive Adjectives":`
+<h2>🇫🇷 Possessive Adjectives</h2>
+<p>
+Possessive adjectives show ownership or relationship.
+Examples include mon, ma, mes, ton, ta and tes.
+</p>
+`,
+
+"Demonstrative Adjectives":`
+<h2>🇫🇷 Demonstrative Adjectives</h2>
+<p>
+They point out particular nouns. Common forms include ce, cet,
+cette and ces.
+</p>
+`,
+
+"Prepositions":`
+<h2>🇫🇷 Prepositions</h2>
+<p>
+Prepositions connect words and show relationships such as
+place, time or direction.
+</p>
+`,
+
+"Imperative":`
+<h2>🇫🇷 Imperative</h2>
+<p>
+The imperative is used to give commands, instructions or advice.
 </p>
 `,
 
 "Passé Composé":`
 <h2>🇫🇷 Passé Composé</h2>
-
 <p>
-Passé composé is commonly used to describe completed
-actions in the past.
+Passé composé is commonly used for completed actions in the past.
 </p>
-
-<h3>Basic structure</h3>
-
-<p>
+<div class="formula">
 Subject + helping verb + past participle
-</p>
-
+</div>
 <p>
 Many common verbs use avoir as the helping verb.
 </p>
-`
+`,
 
+"Conjugation":`
+<h2>🇫🇷 Conjugation</h2>
+<p>
+Conjugation changes a verb according to the subject, tense
+and sometimes mood.
+</p>
+`,
+
+"Vocabulary":`
+<h2>🇫🇷 French Vocabulary</h2>
+<p>
+Build vocabulary by grouping words into themes such as school,
+family, food, travel and daily activities.
+</p>
+`
 };
 
 
 /* =========================
-   GRADE
+QUIZ DATABASE
 ========================= */
 
-let selectedGrade=null;
-let selectedSubject=null;
+const quizBank=[
 
-function selectGrade(grade){
+{
+q:"What is the formula for speed?",
+a:["Time ÷ Distance","Distance ÷ Time","Distance × Time","Mass ÷ Time"],
+c:1
+},
 
-selectedGrade=grade;
+{
+q:"What is the sum of the interior angles of a triangle?",
+a:["90°","180°","270°","360°"],
+c:1
+},
 
-document.getElementById("selectionText")
-.innerText=
-"Grade "+grade;
+{
+q:"Which number is irrational?",
+a:["2","3/5","√2","7"],
+c:2
+},
+
+{
+q:"What is the mean of 2, 4 and 6?",
+a:["2","3","4","6"],
+c:2
+},
+
+{
+q:"Which structure contains genetic material?",
+a:["Nucleus","Cell wall","Cytoplasm","Vacuole"],
+c:0
+},
+
+{
+q:"What is the basic unit of life?",
+a:["Organ","Tissue","Cell","System"],
+c:2
+},
+
+{
+q:"Which is a state of matter?",
+a:["Energy","Solid","Force","Sound"],
+c:1
+},
+
+{
+q:"Which word is a verb?",
+a:["Quick","Run","Blue","Beautiful"],
+c:1
+},
+
+{
+q:"Which French article is feminine singular?",
+a:["le","la","les","des"],
+c:1
+},
+
+{
+q:"Probability can have a value between:",
+a:["0 and 1","1 and 10","10 and 100","−10 and −1"],
+c:0
+}
+
+];
+
+
+/* =========================
+STATE
+========================= */
+
+let grade=null;
+let subject=null;
+let currentChapter=null;
+
+let xp=Number(localStorage.getItem("studyhubXP")||0);
+let completed=Number(localStorage.getItem("studyhubCompleted")||0);
+
+let qIndex=0;
+let qScore=0;
+let qAnswered=false;
+
+
+/* =========================
+GRADE
+========================= */
+
+function chooseGrade(g){
+
+grade=g;
+
+document.getElementById("selectedText").innerText=
+"Grade "+g;
 
 renderSubjects();
 
-document.getElementById("subjects")
-.scrollIntoView({
-behavior:"smooth"
-});
+go("subjects");
 
 }
 
 function renderSubjects(){
 
-let container=
-document.getElementById("subjectGrid");
+const box=document.getElementById("subjectGrid");
 
-container.innerHTML="";
+box.innerHTML="";
 
-Object.keys(subjects)
-.forEach(name=>{
+Object.entries(subjects).forEach(([name,data])=>{
 
-let subject=subjects[name];
+box.innerHTML+=`
 
-container.innerHTML+=`
+<div class="subjectCard">
 
-<div class="subject-card">
-
-<div class="subject-icon">
-${subject.icon}
-</div>
+<div class="subjectIcon">${data.icon}</div>
 
 <h3>${name}</h3>
 
-<p>${subject.description}</p>
+<p>${data.description}</p>
 
 <br>
 
-<button
-class="btn"
-onclick="selectSubject('${name}')">
-Explore Chapters →
+<button class="btn"
+onclick="chooseSubject('${name}')">
+Explore →
 </button>
 
 </div>
@@ -1270,42 +1535,36 @@ Explore Chapters →
 
 
 /* =========================
-   SUBJECT
+SUBJECT
 ========================= */
 
-function selectSubject(name){
+function chooseSubject(name){
 
-selectedSubject=name;
+subject=name;
 
-let data=subjects[name];
+const data=subjects[name];
 
-document.getElementById("chapterSubtitle")
-.innerText=
-"Grade "+
-selectedGrade+
-" • "+
-name;
+document.getElementById("chapterSubtitle").innerText=
+"Grade "+grade+" • "+name;
 
-let grid=
-document.getElementById("chapterGrid");
+const box=document.getElementById("chapterGrid");
 
-grid.innerHTML="";
+box.innerHTML="";
 
-data.chapters.forEach(chapter=>{
+data.chapters.forEach(ch=>{
 
-grid.innerHTML+=`
+box.innerHTML+=`
 
-<div class="chapter-card">
+<div class="chapterCard searchable">
 
-<h3>${data.icon} ${chapter}</h3>
+<h3>${data.icon} ${ch}</h3>
 
 <p>
-Study the main ideas and practise what you've learned.
+Learn the key ideas, practise and test yourself.
 </p>
 
-<button
-class="btn"
-onclick="openChapter('${chapter}')">
+<button class="btn"
+onclick="openChapter('${ch}')">
 Open Chapter
 </button>
 
@@ -1315,280 +1574,246 @@ Open Chapter
 
 });
 
-document.getElementById("chapters")
-.scrollIntoView({
-behavior:"smooth"
-});
+go("chapters");
 
 }
 
 
 /* =========================
-   CHAPTER
+CHAPTER
 ========================= */
 
-function openChapter(chapter){
+function openChapter(ch){
 
-let content=
-notes[chapter];
+currentChapter=ch;
+
+let content=notes[ch];
 
 if(!content){
 
 content=`
 
-<h2>📖 ${chapter}</h2>
+<h2>📖 ${ch}</h2>
 
-<h3>Study this chapter</h3>
+<h3>Core idea</h3>
 
 <p>
-This chapter is part of the Grade ${selectedGrade}
-${selectedSubject} section of StudyHub.
+This chapter is part of Grade ${grade} ${subject}.
+Start by identifying the key definitions, rules,
+examples and applications connected with this topic.
 </p>
 
-<h3>Study strategy</h3>
+<h3>Smart study method</h3>
 
 <ul>
-
-<li>Read your textbook section carefully.</li>
-
-<li>Write down important definitions.</li>
-
-<li>Learn the important formulas or concepts.</li>
-
-<li>Practise questions without looking at the answer.</li>
-
-<li>Review mistakes.</li>
-
+<li>Read the concept once.</li>
+<li>Write the key definition in your own words.</li>
+<li>Study one worked example.</li>
+<li>Try a similar question yourself.</li>
+<li>Review your mistake if you get it wrong.</li>
 </ul>
 
-<h3>Coming next</h3>
+<h3>StudyHub tip 💡</h3>
 
 <p>
-More detailed original StudyHub notes and chapter-specific
-practice can be added to this chapter.
+Don't just reread the chapter. Close your notes and
+try to explain the idea from memory.
 </p>
 
 `;
 
 }
 
-document.getElementById("notesArea")
-.innerHTML=content+
+document.getElementById("notes").innerHTML=
+content+
 `
 
 <br>
 
-<button
-class="btn"
-onclick="completeChapter()">
-✓ Mark Chapter Complete
+<button class="btn green"
+onclick="completeCurrent()">
+✓ Mark Complete
+</button>
+
+<button class="btn"
+onclick="generatePractice()">
+✍️ Practice
 </button>
 
 `;
 
-document.getElementById("notesArea")
-.scrollIntoView({
-behavior:"smooth"
-});
+go("notes");
 
 }
 
 
 /* =========================
-   PROGRESS
+PRACTICE
 ========================= */
 
-let completed=
-Number(localStorage.getItem("studyhubCompleted")||0);
+function generatePractice(){
+
+const box=document.getElementById("practiceBox");
+
+const questions={
+
+Maths:[
+"Find the mean of 5, 10 and 15.",
+"Simplify: 2x + 3x.",
+"What is the sum of the angles of a triangle?"
+],
+
+Science:[
+"What is the SI unit of force?",
+"What is acceleration?",
+"What is the basic unit of life?"
+],
+
+"Social Science":[
+"What is democracy?",
+"What is a natural resource?",
+"What does economics study?"
+],
+
+English:[
+"Identify the verb in: 'The boy runs quickly.'",
+"What is a noun?",
+"What is a synonym?"
+],
+
+French:[
+"What does 'bonjour' mean?",
+"What is the French definite article for a feminine singular noun?",
+"What tense is commonly used for completed past actions?"
+]
+
+};
+
+let list=questions[subject]||[
+"Write three important facts you learned from this chapter."
+];
+
+let q=list[Math.floor(Math.random()*list.length)];
+
+box.innerHTML=`
+
+<h3>✍️ Practice Question</h3>
+
+<p style="font-size:20px;margin:15px 0">
+${q}
+</p>
+
+<button class="btn green"
+onclick="completeCurrent()">
+✓ I Practised This
+</button>
+
+<button class="btn"
+onclick="generatePractice()">
+Another Question
+</button>
+
+`;
+
+go("practice");
+
+}
+
+
+/* =========================
+PROGRESS
+========================= */
 
 function updateProgress(){
 
-let percentage=
-Math.min(completed*5,100);
+document.getElementById("completedCount").innerText=completed;
 
-document.getElementById("progressFill")
-.style.width=
+document.getElementById("xpDisplay").innerText=xp;
+
+document.getElementById("progressText").innerText=
+xp+" XP";
+
+let level=Math.floor(xp/100)+1;
+
+document.getElementById("level").innerText=level;
+
+let percentage=xp%100;
+
+document.getElementById("progressFill").style.width=
 percentage+"%";
 
-document.getElementById("progressText")
-.innerText=
-percentage+"% completed";
-
-document.getElementById("completedNumber")
-.innerText=
-completed;
-
 }
 
-function completeChapter(){
+function completeCurrent(){
 
-if(completed<20){
+if(!currentChapter){
+
+alert("Choose a chapter first.");
+
+return;
+
+}
 
 completed++;
+xp+=20;
 
-localStorage.setItem(
-"studyhubCompleted",
-completed
-);
-
-}
+localStorage.setItem("studyhubCompleted",completed);
+localStorage.setItem("studyhubXP",xp);
 
 updateProgress();
 
-alert("🔥 Chapter completed!");
+alert("🔥 Chapter complete! +20 XP");
 
 }
 
-function resetProgress(){
+function resetData(){
 
+if(!confirm("Reset your StudyHub progress?"))return;
+
+xp=0;
 completed=0;
 
-localStorage.setItem(
-"studyhubCompleted",
-0
-);
+localStorage.setItem("studyhubXP",0);
+localStorage.setItem("studyhubCompleted",0);
 
 updateProgress();
 
 }
 
-updateProgress();
-
 
 /* =========================
-   SEARCH
+QUIZ
 ========================= */
-
-function searchEverything(){
-
-let term=
-document.getElementById("search")
-.value
-.toLowerCase();
-
-document
-.querySelectorAll(".searchable")
-.forEach(item=>{
-
-let text=
-item.innerText.toLowerCase();
-
-item.style.display=
-text.includes(term)
-? ""
-: "none";
-
-});
-
-}
-
-
-/* =========================
-   QUIZ
-========================= */
-
-const quizQuestions=[
-
-{
-q:"What is acceleration?",
-a:[
-"Distance travelled",
-"Change in velocity per unit time",
-"Mass of an object",
-"Force divided by distance"
-],
-correct:1
-},
-
-{
-q:"What is the sum of angles in a triangle?",
-a:[
-"90°",
-"180°",
-"270°",
-"360°"
-],
-correct:1
-},
-
-{
-q:"Which is an irrational number?",
-a:[
-"2",
-"3/4",
-"√2",
-"5"
-],
-correct:2
-},
-
-{
-q:"What is the mean of 2, 4 and 6?",
-a:[
-"2",
-"3",
-"4",
-"6"
-],
-correct:2
-},
-
-{
-q:"Which part of a cell contains genetic material?",
-a:[
-"Nucleus",
-"Cell wall",
-"Cytoplasm",
-"Vacuole"
-],
-correct:0
-}
-
-];
-
-let qIndex=0;
-let qScore=0;
-let qAnswered=false;
 
 function startQuiz(){
 
 qIndex=0;
 qScore=0;
 
-loadQuiz();
+loadQuestion();
 
 }
 
-function loadQuiz(){
+function loadQuestion(){
 
-let q=
-quizQuestions[qIndex];
+const q=quizBank[qIndex];
 
-let area=
-document.getElementById("quizArea");
+document.getElementById("quizArea").innerHTML=`
 
-area.innerHTML=`
-
-<div class="question">
-
-Question ${qIndex+1}
-of ${quizQuestions.length}
-
+<div class="quizQuestion">
+Question ${qIndex+1}/${quizBank.length}
 <br><br>
-
 ${q.q}
-
 </div>
 
 `;
 
-q.a.forEach((answer,index)=>{
+q.a.forEach((answer,i)=>{
 
-area.innerHTML+=`
+document.getElementById("quizArea").innerHTML+=`
 
-<button
-class="answer"
-onclick="answerQuiz(${index},this)">
+<button class="answer"
+onclick="answerQuestion(${i},this)">
 ${answer}
 </button>
 
@@ -1596,231 +1821,306 @@ ${answer}
 
 });
 
-document.getElementById("quizScore")
-.innerText=
+document.getElementById("quizScore").innerText=
 "Score: "+qScore;
 
-document.getElementById("nextQuiz")
-.classList.add("hidden");
+document.getElementById("nextBtn").classList.add("hidden");
 
 qAnswered=false;
 
 }
 
-function answerQuiz(index,button){
+function answerQuestion(i,button){
 
 if(qAnswered)return;
 
 qAnswered=true;
 
-let q=
-quizQuestions[qIndex];
+const q=quizBank[qIndex];
 
-let buttons=
-document.querySelectorAll(".answer");
+const buttons=document.querySelectorAll(".answer");
 
-if(index===q.correct){
+if(i===q.c){
 
 button.classList.add("correct");
 
 qScore++;
+xp+=10;
 
 }else{
 
 button.classList.add("wrong");
 
-buttons[q.correct]
-.classList.add("correct");
+buttons[q.c].classList.add("correct");
 
 }
 
-document.getElementById("quizScore")
-.innerText=
+localStorage.setItem("studyhubXP",xp);
+
+updateProgress();
+
+document.getElementById("quizScore").innerText=
 "Score: "+qScore;
 
-document.getElementById("nextQuiz")
-.classList.remove("hidden");
+document.getElementById("nextBtn").classList.remove("hidden");
 
 }
 
 function nextQuestion(){
 
-if(qIndex<
-quizQuestions.length-1){
+if(qIndex<quizBank.length-1){
 
 qIndex++;
 
-loadQuiz();
+loadQuestion();
 
 }else{
 
-document.getElementById("quizArea")
-.innerHTML=`
+document.getElementById("quizArea").innerHTML=`
 
 <h2>🎉 Quiz Complete!</h2>
 
 <p>
 You scored
-<strong>
-${qScore}/${quizQuestions.length}
-</strong>
+<strong>${qScore}/${quizBank.length}</strong>.
 </p>
 
 <br>
 
-<button
-class="btn"
+<button class="btn"
 onclick="startQuiz()">
-Try Again
+Play Again
 </button>
 
 `;
 
-document.getElementById("nextQuiz")
-.classList.add("hidden");
+document.getElementById("nextBtn").classList.add("hidden");
 
 }
 
 }
-
-startQuiz();
 
 
 /* =========================
-   ASSISTANT
+ASSISTANT
 ========================= */
 
 function askAssistant(){
 
-let input=
-document.getElementById("chatInput")
-.value
-.trim();
+const input=document.getElementById("chatInput").value.trim();
 
 if(!input)return;
 
-let messages=
-document.getElementById("messages");
+const messages=document.getElementById("messages");
 
 messages.innerHTML+=`
 
-<div class="message user">
-${escapeHTML(input)}
+<div class="message userMsg">
+${safe(input)}
 </div>
-
 `;
 
-let answer=
-getAnswer(input);
+let response=assistantAnswer(input);
 
 messages.innerHTML+=`
 
-<div class="message bot">
-🤖 ${answer}
+<div class="message botMsg">
+🤖 ${response}
 </div>
-
 `;
 
-document.getElementById("chatInput")
-.value="";
+document.getElementById("chatInput").value="";
 
-messages.scrollTop=
-messages.scrollHeight;
+messages.scrollTop=messages.scrollHeight;
 
 }
 
-function getAnswer(input){
+function assistantAnswer(input){
 
-let text=
-input.toLowerCase();
+const t=input.toLowerCase();
 
-if(
-text.includes("acceleration")||
-text.includes("motion")
-){
+if(t.includes("acceleration")){
 
 return `
 Acceleration is the rate of change of velocity.
-A useful formula is:
-Acceleration = change in velocity ÷ time.
+Formula: acceleration = change in velocity ÷ time.
+Example: if velocity changes by 10 m/s in 5 s,
+acceleration is 2 m/s².
 `;
 
 }
 
-if(
-text.includes("triangle")||
-text.includes("geometry")
-){
+if(t.includes("speed")){
 
 return `
-The angles inside a triangle add up to 180°.
-Start by drawing the triangle and marking the known angles.
+Speed tells you how much distance is covered per unit
+of time. Formula: speed = distance ÷ time.
 `;
 
 }
 
-if(
-text.includes("mean")||
-text.includes("median")||
-text.includes("mode")
-){
+if(t.includes("triangle")){
 
 return `
-Mean is total ÷ number of values.
-Median is the middle value after arranging the data.
-Mode is the most frequent value.
+The interior angles of every triangle add to 180°.
+Start a geometry problem by drawing and labelling the diagram.
 `;
 
 }
 
-if(
-text.includes("cell")||
-text.includes("biology")
-){
+if(t.includes("mean")){
 
 return `
-Cells are the basic structural and functional units
+To find the mean, add all the values and divide by
+the number of values.
+`;
+
+}
+
+if(t.includes("median")){
+
+return `
+Arrange the data from smallest to largest. The median
+is the middle value. If there are two middle values,
+find their average.
+`;
+
+}
+
+if(t.includes("mode")){
+
+return `
+The mode is the value that occurs most frequently.
+A data set can have more than one mode.
+`;
+
+}
+
+if(t.includes("cell")){
+
+return `
+The cell is the basic structural and functional unit
 of living organisms. Important structures include the
 nucleus, cell membrane and cytoplasm.
 `;
 
 }
 
-if(
-text.includes("algebra")||
-text.includes("identity")
-){
+if(t.includes("force")){
 
 return `
-A useful algebraic identity is:
+A force is a push or pull that can change an object's
+motion or shape. Newton's laws help describe how force
+and motion are related.
+`;
+
+}
+
+if(t.includes("algebra")){
+
+return `
+Algebra uses variables to represent values.
+A useful identity is:
 (a+b)² = a² + 2ab + b².
-Try identifying the values of a and b before expanding.
 `;
 
 }
 
-if(
-text.includes("french")||
-text.includes("passé")||
-text.includes("passe")
-){
+if(t.includes("probability")){
 
 return `
-Passé composé is commonly used for completed past actions.
-A common structure is subject + helping verb + past participle.
+Probability measures how likely an event is.
+For equally likely outcomes:
+Probability = favourable outcomes ÷ total outcomes.
+`;
+
+}
+
+if(t.includes("french")){
+
+return `
+For French, tell me the exact topic you're studying,
+such as articles, possessive adjectives, conjugation
+or passé composé.
+`;
+
+}
+
+if(t.includes("passé")||t.includes("passe")){
+
+return `
+Passé composé is commonly used for completed actions
+in the past. A common structure is:
+subject + helping verb + past participle.
 `;
 
 }
 
 return `
-Good question! Break the problem into smaller parts,
-identify what you know, and then choose the rule or
-formula that connects the information.
+Good question! Try breaking it into three steps:
+1. What information do you know?
+2. What exactly are you trying to find?
+3. Which rule, formula or concept connects them?
 `;
 
 }
 
-function escapeHTML(text){
+
+/* =========================
+SEARCH
+========================= */
+
+function searchSite(){
+
+const value=document.getElementById("search").value.toLowerCase();
+
+document.querySelectorAll(".searchable").forEach(item=>{
+
+item.style.display=
+item.innerText.toLowerCase().includes(value)
+?""
+:"none";
+
+});
+
+}
+
+
+/* =========================
+DARK MODE
+========================= */
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+localStorage.setItem(
+"studyhubDark",
+document.body.classList.contains("dark")
+);
+
+}
+
+if(localStorage.getItem("studyhubDark")==="true"){
+
+document.body.classList.add("dark");
+
+}
+
+
+/* =========================
+UTILITY
+========================= */
+
+function go(id){
+
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function safe(text){
 
 return text
 .replace(/&/g,"&amp;")
@@ -1833,45 +2133,16 @@ return text
 
 
 /* =========================
-   DARK MODE
+START
 ========================= */
 
-function toggleDark(){
+document.getElementById("chapterCount").innerText=
+Object.values(subjects)
+.reduce((total,s)=>total+s.chapters.length,0);
 
-document.body
-.classList
-.toggle("dark");
+updateProgress();
 
-localStorage.setItem(
-"studyhubDark",
-document.body.classList.contains("dark")
-);
-
-}
-
-if(
-localStorage.getItem("studyhubDark")
-==="true"
-){
-
-document.body.classList.add("dark");
-
-}
-
-
-/* =========================
-   SCROLL
-========================= */
-
-function scrollToId(id){
-
-document
-.getElementById(id)
-.scrollIntoView({
-behavior:"smooth"
-});
-
-}
+startQuiz();
 
 </script>
 
