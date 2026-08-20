@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyHub - Grade 9 Study Hub</title>
+
+<style>
+
+/* =========================
+   BASIC SETTINGS
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+
+    /* Dark moonlit sky */
+    background:
+        radial-gradient(circle at 15% 20%, white 0 1px, transparent 2px),
+        radial-gradient(circle at 30% 70%, white 0 1px, transparent 2px),
+        radial-gradient(circle at 55% 25%, white 0 1px, transparent 2px),
+        radial-gradient(circle at 75% 60%, white 0 1px, transparent 2px),
+        radial-gradient(circle at 90% 25%, white 0 2px, transparent 3px),
+        radial-gradient(circle at 45% 90%, white 0 1px, transparent 2px),
+        linear-gradient(to bottom, #020617, #07132f, #102452);
+
+    background-size:
+        250px 250px,
+        300px 300px,
+        350px 350px,
+        280px 280px,
+        400px 400px,
+        320px 320px,
+        100% 100%;
+
+    background-attachment: fixed;
+}
+
+/* =========================
+   MOON
+========================= */
+
+.moon {
+    position: fixed;
+
+    width: 130px;
+    height: 130px;
+
+    border-radius: 50%;
+
+    background: #fffde7;
+
+    box-shadow:
+        0 0 20px #fffde7,
+        0 0 50px rgba(255,255,220,0.6),
+        0 0 100px rgba(255,255,220,0.3);
+
+    top: 70px;
+    right: 70px;
+
+    z-index: -1;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+
+    background: rgba(0,0,0,0.25);
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.15);
+}
+
+header h1 {
+    font-size: 42px;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 17px;
+    opacity: 0.8;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    text-align: center;
+
+    padding: 15px;
+
+    background: rgba(5,10,25,0.85);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.1);
+}
+
+nav button {
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    margin: 5px 10px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+nav button:hover {
+    color: #a5b4fc;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: 40px auto;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+
+    padding: 50px 30px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(15px);
+
+    border:
+        1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.3);
+}
+
+.hero h2 {
+    font-size: 34px;
+
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #dbeafe;
+
+    margin-bottom: 8px;
+
+    line-height: 1.6;
+}
+
+/* Creator name */
+
+.creator {
+    font-size: 12px !important;
+
+    opacity: 0.6;
+
+    margin-top: 5px;
+
+    margin-bottom: 25px !important;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-button {
+    background:
+        linear-gradient(135deg,#6366f1,#8b5cf6);
+
+    color: white;
+
+    border: none;
+
+    padding: 13px 25px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 20px rgba(99,102,241,0.3);
+}
+
+.main-button:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+.card {
+    padding: 25px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(12px);
+
+    border:
+        1px solid rgba(255,255,255,0.13);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.25);
+
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    background:
+        rgba(255,255,255,0.12);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #cbd5e1;
+
+    margin-bottom: 18px;
+
+    line-height: 1.5;
+}
+
+.card button {
+    background: #4f46e5;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #6366f1;
+}
+
+/* =========================
+   CALCULATORS
+========================= */
+
+.calculator {
+    margin-top: 25px;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(12px);
+
+    border:
+        1px solid rgba(255,255,255,0.13);
+}
+
+.calculator h3 {
+    margin-bottom: 15px;
+}
+
+.calculator input {
+    display: block;
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 8px 0;
+
+    border-radius: 8px;
+
+    border:
+        1px solid rgba(255,255,255,0.2);
+
+    background:
+        rgba(0,0,0,0.3);
+
+    color: white;
+
+    font-size: 15px;
+}
+
+.calculator input::placeholder {
+    color: #cbd5e1;
+}
+
+.result {
+    margin-top: 15px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #c4b5fd;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 60px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background:
+        rgba(0,0,0,0.35);
+
+    color: #cbd5e1;
+}
+
+footer small {
+    display: block;
+
+    margin-top: 6px;
+
+    opacity: 0.6;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .moon {
+        width: 90px;
+        height: 90px;
+
+        right: 25px;
+        top: 80px;
+    }
+
+    nav button {
+        margin: 5px 6px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 35px 20px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- MOON -->
+
+<div class="moon"></div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>📚 StudyHub</h1>
+
+    <p>
+        Your Free Grade 9 Study Companion
+    </p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <button onclick="showSection('home')">
+        🏠 Home
+    </button>
+
+    <button onclick="showSection('science')">
+        🔬 Science
+    </button>
+
+    <button onclick="showSection('maths')">
+        ➗ Maths
+    </button>
+
+    <button onclick="showSection('sst')">
+        🌍 SST
+    </button>
+
+    <button onclick="showSection('french')">
+        🇫🇷 French
+    </button>
+
+    <button onclick="showSection('tools')">
+        🧮 Tools
+    </button>
+
+</nav>
+
+
+<div class="container">
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<div id="home" class="section active">
+
+    <div class="hero">
+
+        <h2>
+            Study Smarter 🚀
+        </h2>
+
+        <p>
+            Free study tools, revision material
+            and practice resources for Grade 9 students.
+        </p>
+
+        <p class="creator">
+            Created by Adwaith
+        </p>
+
+        <button
+            class="main-button"
+            onclick="showSection('tools')">
+
+            Try Study Tools
+
+        </button>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>🔬 Science</h3>
+
+            <p>
+                Revise important Grade 9
+                Science topics.
+            </p>
+
+            <button
+                onclick="showSection('science')">
+
+                Explore
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>➗ Maths</h3>
+
+            <p>
+                Practice Maths and use
+                useful calculators.
+            </p>
+
+            <button
+                onclick="showSection('maths')">
+
+                Explore
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🌍 SST</h3>
+
+            <p>
+                Quickly revise Social Science
+                topics.
+            </p>
+
+            <button
+                onclick="showSection('sst')">
+
+                Explore
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🇫🇷 French</h3>
+
+            <p>
+                Practice French grammar
+                and vocabulary.
+            </p>
+
+            <button
+                onclick="showSection('french')">
+
+                Explore
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SCIENCE
+========================= -->
+
+<div id="science" class="section">
+
+    <h2>🔬 Science</h2>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>🧬 Cell</h3>
+
+            <p>
+                Learn about cells,
+                organelles and their functions.
+            </p>
+
+            <button
+                onclick="alert('Cell notes coming soon!')">
+
+                Study
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🚗 Motion</h3>
+
+            <p>
+                Learn distance, displacement,
+                speed and acceleration.
+            </p>
+
+            <button
+                onclick="alert('Motion notes coming soon!')">
+
+                Study
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🪨 Matter</h3>
+
+            <p>
+                Revise the basic properties
+                of matter.
+            </p>
+
+            <button
+                onclick="alert('Matter notes coming soon!')">
+
+                Study
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MATHS
+========================= -->
+
+<div id="maths" class="section">
+
+    <h2>➗ Maths</h2>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>📐 Geometry</h3>
+
+            <p>
+                Practice geometry and
+                coordinate geometry.
+            </p>
+
+            <button
+                onclick="alert('Geometry practice coming soon!')">
+
+                Practice
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🔢 Algebra</h3>
+
+            <p>
+                Practice algebraic expressions
+                and equations.
+            </p>
+
+            <button
+                onclick="alert('Algebra practice coming soon!')">
+
+                Practice
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>📊 Statistics</h3>
+
+            <p>
+                Learn mean, median, mode
+                and data handling.
+            </p>
+
+            <button
+                onclick="alert('Statistics practice coming soon!')">
+
+                Practice
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SST
+========================= -->
+
+<div id="sst" class="section">
+
+    <h2>🌍 Social Science</h2>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>📜 History</h3>
+
+            <p>
+                Important events and
+                historical concepts.
+            </p>
+
+            <button
+                onclick="alert('History notes coming soon!')">
+
+                Study
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🗺️ Geography</h3>
+
+            <p>
+                Learn important
+                geographical concepts.
+            </p>
+
+            <button
+                onclick="alert('Geography notes coming soon!')">
+
+                Study
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🏛️ Civics</h3>
+
+            <p>
+                Understand government
+                and democracy.
+            </p>
+
+            <button
+                onclick="alert('Civics notes coming soon!')">
+
+                Study
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FRENCH
+========================= -->
+
+<div id="french" class="section">
+
+    <h2>🇫🇷 French</h2>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>📖 Grammar</h3>
+
+            <p>
+                Practice French
+                grammar rules.
+            </p>
+
+            <button
+                onclick="alert('French grammar coming soon!')">
+
+                Practice
+
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🧠 Vocabulary</h3>
+
+            <p>
+                Improve your French
+                vocabulary.
+            </p>
+
+            <button
+                onclick="alert('Vocabulary practice coming soon!')">
+
+                Practice
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     TOOLS
+========================= -->
+
+<div id="tools" class="section">
+
+    <h2>🧮 Study Tools</h2>
+
+
+    <!-- Percentage -->
+
+    <div class="calculator">
+
+        <h3>
+            📊 Percentage Calculator
+        </h3>
+
+        <input
+            type="number"
+            id="marks"
+            placeholder="Marks obtained"
+        >
+
+        <input
+            type="number"
+            id="total"
+            placeholder="Total marks"
+        >
+
+        <button
+            class="main-button"
+            onclick="calculatePercentage()">
+
+            Calculate
+
+        </button>
+
+        <div
+            id="percentageResult"
+            class="result">
+        </div>
+
+    </div>
+
+
+    <!-- Average -->
+
+    <div class="calculator">
+
+        <h3>
+            ⚡ Average Calculator
+        </h3>
+
+        <input
+            type="number"
+            id="num1"
+            placeholder="Number 1"
+        >
+
+        <input
+            type="number"
+            id="num2"
+            placeholder="Number 2"
+        >
+
+        <input
+            type="number"
+            id="num3"
+            placeholder="Number 3"
+        >
+
+        <button
+            class="main-button"
+            onclick="calculateAverage()">
+
+            Calculate
+
+        </button>
+
+        <div
+            id="averageResult"
+            class="result">
+        </div>
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 StudyHub
+    </p>
+
+    <small>
+        Created by Adwaith 🌙
+    </small>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function showSection(sectionId) {
+
+    let sections =
+        document.querySelectorAll(".section");
+
+    sections.forEach(function(section) {
+
+        section.classList.remove("active");
+
+    });
+
+    document
+        .getElementById(sectionId)
+        .classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* Percentage Calculator */
+
+function calculatePercentage() {
+
+    let marks =
+        Number(
+            document.getElementById("marks").value
+        );
+
+    let total =
+        Number(
+            document.getElementById("total").value
+        );
+
+
+    if (
+        total <= 0 ||
+        marks < 0
+    ) {
+
+        document.getElementById(
+            "percentageResult"
+        ).innerText =
+            "Please enter valid marks.";
+
+        return;
+
+    }
+
+
+    let percentage =
+        (marks / total) * 100;
+
+
+    document.getElementById(
+        "percentageResult"
+    ).innerText =
+        "Your percentage is " +
+        percentage.toFixed(2) +
+        "%";
+
+}
+
+
+/* Average Calculator */
+
+function calculateAverage() {
+
+    let a =
+        Number(
+            document.getElementById("num1").value
+        );
+
+    let b =
+        Number(
+            document.getElementById("num2").value
+        );
+
+    let c =
+        Number(
+            document.getElementById("num3").value
+        );
+
+
+    let average =
+        (a + b + c) / 3;
+
+
+    document.getElementById(
+        "averageResult"
+    ).innerText =
+        "Average = " +
+        average.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
