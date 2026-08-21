@@ -1,994 +1,2400 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudyHub | Grades 5–10</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nexora</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
- --p:#6366f1;--p2:#8b5cf6;--bg:#f5f7ff;--card:#fff;
- --text:#182033;--muted:#687386;--border:#e5e7eb;
- --green:#16a34a;
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-body.dark{--bg:#0d1020;--card:#191d30;--text:#f5f7ff;--muted:#aeb5c7;--border:#30364d}
-header{position:sticky;top:0;z-index:99;background:linear-gradient(135deg,#565cf4,#8b5cf6);color:white}
-.nav{max-width:1200px;margin:auto;padding:15px 5%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:27px;font-weight:900}.logo span{color:#ffd166}
-.navlinks{display:flex;gap:18px}.navlinks a{color:white;text-decoration:none;font-weight:bold}
-.icon{border:0;background:#ffffff22;color:white;padding:9px 12px;border-radius:10px;cursor:pointer}
-.hero{padding:75px 6%;background:linear-gradient(135deg,#eef0ff,#fff)}
-.dark .hero{background:linear-gradient(135deg,#171a32,#0d1020)}
-.heroInner{max-width:1200px;margin:auto}
-.hero h1{font-size:55px;line-height:1.05}.hero h1 span{color:var(--p)}
-.hero p{max-width:700px;color:var(--muted);font-size:19px;margin:20px 0}
-.btn{border:0;background:var(--p);color:white;padding:12px 18px;border-radius:11px;font-weight:bold;cursor:pointer;margin:4px}
-.btn:hover{opacity:.9;transform:translateY(-1px)}
-.secondary{background:#e8eaff;color:#4f46e5}.dark .secondary{background:#292e49;color:white}
-.container{width:90%;max-width:1200px;margin:auto}.section{padding:50px 0}
-.title{font-size:32px}.subtitle{color:var(--muted);margin-bottom:20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-top:-30px}
-.stat{background:var(--card);padding:20px;border-radius:18px;text-align:center;box-shadow:0 6px 20px #0001}
-.stat strong{display:block;font-size:29px;color:var(--p)}
-.search{width:100%;padding:15px;border:2px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);font-size:16px;margin:15px 0 25px}
-.gradeGrid,.subjectGrid,.chapterGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:var(--card);border:2px solid transparent;border-radius:18px;padding:22px;box-shadow:0 6px 22px #0001;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:var(--p)}
-.grade{cursor:pointer}.gradeNum{font-size:42px;font-weight:900;color:var(--p)}
-.subjectIcon{font-size:38px}
-.card p{color:var(--muted)}
-.selection{background:linear-gradient(135deg,#171a35,#30366e);color:white;padding:25px;border-radius:20px;margin-bottom:25px}
-.selection span{color:#c9ccff}
-.note{background:var(--card);padding:30px;border-radius:20px;box-shadow:0 6px 22px #0001}
-.note h2{margin-bottom:12px}.note h3{margin-top:20px}.note p,.note li{color:var(--muted)}
-.note ul{margin-left:20px}.formula{background:#eef0ff;color:#4338ca;padding:14px;border-radius:10px;margin:12px 0;font-weight:bold}
-.dark .formula{background:#292e49;color:#d0d3ff}
-.quiz{background:var(--card);padding:28px;border-radius:20px}
-.question{font-size:20px;font-weight:bold;margin-bottom:15px}
-.answer{display:block;width:100%;padding:13px;margin:8px 0;text-align:left;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);cursor:pointer}
-.correct{background:#dcfce7!important;color:#166534!important}.wrong{background:#fee2e2!important;color:#991b1b!important}
-.track{height:16px;background:var(--border);border-radius:20px;overflow:hidden;margin:15px 0}
-.fill{height:100%;background:linear-gradient(90deg,var(--p),var(--p2))}
-.assistant{background:linear-gradient(135deg,#15182f,#30366e);color:white;padding:30px;border-radius:22px}
-.chat{background:white;color:#182033;padding:18px;border-radius:15px;margin-top:15px}
-.messages{height:240px;overflow:auto}.msg{padding:10px;border-radius:10px;margin:7px}.user{background:#e0e7ff;text-align:right}.bot{background:#f1f3f5}
-.chatInput{width:75%;padding:12px;border:1px solid #ddd;border-radius:9px}
-footer{background:#101321;color:#cbd0df;text-align:center;padding:30px;margin-top:50px}
-.hidden{display:none}
-@media(max-width:700px){.navlinks{display:none}.hero h1{font-size:40px}.chatInput{width:100%;margin-bottom:8px}}
+
+:root{
+    --primary:#4f46e5;
+    --primary-dark:#3730a3;
+    --background:#f6f7fb;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#64748b;
+    --border:#e5e7eb;
+    --green:#16a34a;
+    --red:#dc2626;
+    --orange:#ea580c;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--background);
+    color:var(--text);
+    line-height:1.6;
+}
+
+button,
+input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* ================= HEADER ================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+}
+
+.nav{
+    max-width:1200px;
+    margin:auto;
+    padding:16px 22px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav button{
+    border:0;
+    background:none;
+    color:var(--muted);
+    font-weight:bold;
+    padding:9px 12px;
+}
+
+.nav button:hover{
+    color:var(--primary);
+}
+
+
+/* ================= SCREENS ================= */
+
+.screen{
+    display:none;
+}
+
+.screen.active{
+    display:block;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+    max-width:950px;
+    margin:auto;
+    text-align:center;
+    padding:90px 20px 60px;
+}
+
+.badge{
+    display:inline-block;
+    background:#eef2ff;
+    color:var(--primary);
+
+    padding:8px 15px;
+    border-radius:50px;
+
+    font-size:13px;
+    font-weight:bold;
+
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,78px);
+    line-height:1;
+    letter-spacing:-4px;
+
+    margin-bottom:22px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    max-width:720px;
+    margin:auto;
+
+    font-size:18px;
+    color:var(--muted);
+}
+
+
+/* ================= SEARCH ================= */
+
+.search{
+    display:flex;
+    max-width:700px;
+
+    margin:30px auto 0;
+
+    gap:10px;
+}
+
+.search input{
+    flex:1;
+
+    padding:15px 17px;
+
+    border:1px solid var(--border);
+    border-radius:13px;
+
+    outline:none;
+    background:white;
+}
+
+.search input:focus{
+    border-color:var(--primary);
+}
+
+
+/* ================= BUTTON ================= */
+
+.primary{
+    border:0;
+
+    background:var(--primary);
+    color:white;
+
+    padding:14px 20px;
+
+    border-radius:12px;
+
+    font-weight:bold;
+}
+
+.primary:hover{
+    background:var(--primary-dark);
+}
+
+
+/* ================= CONTAINER ================= */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+
+    padding:20px 22px 80px;
+}
+
+.title{
+    text-align:center;
+    margin:25px 0;
+}
+
+.title h2{
+    font-size:34px;
+}
+
+.title p{
+    color:var(--muted);
+    margin-top:5px;
+}
+
+
+/* ================= GRADES ================= */
+
+.grades{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(150px,1fr));
+
+    gap:17px;
+}
+
+.grade{
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:.2s;
+}
+
+.grade:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+}
+
+.grade-number{
+    font-size:42px;
+
+    font-weight:900;
+
+    color:var(--primary);
+}
+
+.grade p{
+    color:var(--muted);
+}
+
+
+/* ================= SUBJECTS ================= */
+
+.subjects{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(230px,1fr));
+
+    gap:18px;
+}
+
+.subject{
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:25px;
+}
+
+.subject-icon{
+    font-size:40px;
+
+    margin-bottom:10px;
+}
+
+.subject h3{
+    font-size:22px;
+}
+
+.subject p{
+    color:var(--muted);
+
+    margin:8px 0 18px;
+}
+
+
+/* ================= CHAPTERS ================= */
+
+.chapters{
+    display:grid;
+    gap:13px;
+}
+
+.chapter{
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:20px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.chapter:hover{
+    border-color:var(--primary);
+
+    transform:translateX(4px);
+}
+
+.chapter small{
+    color:var(--primary);
+
+    font-weight:bold;
+}
+
+.chapter h3{
+    margin-top:5px;
+}
+
+.chapter p{
+    color:var(--muted);
+
+    margin-top:5px;
+}
+
+
+/* ================= BACK ================= */
+
+.back{
+    border:0;
+
+    background:#eef2ff;
+
+    color:var(--primary);
+
+    padding:10px 15px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+}
+
+
+/* ================= LESSON ================= */
+
+.lesson{
+    max-width:900px;
+    margin:auto;
+}
+
+.lesson-head{
+    background:
+    linear-gradient(
+        135deg,
+        var(--primary),
+        #6366f1
+    );
+
+    color:white;
+
+    padding:35px;
+
+    border-radius:22px;
+
+    margin-bottom:18px;
+}
+
+.lesson-head h1{
+    font-size:36px;
+
+    line-height:1.2;
+
+    margin-top:8px;
+}
+
+.lesson-card{
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:27px;
+
+    margin-bottom:17px;
+}
+
+.lesson-card h2{
+    margin-bottom:15px;
+}
+
+.lesson-card p{
+    color:#475569;
+
+    margin-bottom:10px;
+}
+
+
+/* ================= CONCEPTS ================= */
+
+.concept{
+    background:#f8faff;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin:8px 0;
+}
+
+
+/* ================= EXAMPLE ================= */
+
+.example{
+    background:#f8faff;
+
+    border-left:
+    4px solid var(--primary);
+
+    padding:18px;
+
+    border-radius:8px;
+}
+
+
+/* ================= MISTAKES ================= */
+
+.warning{
+    background:#fff7ed;
+
+    border-left:
+    4px solid var(--orange);
+
+    padding:16px;
+
+    border-radius:8px;
+}
+
+
+/* ================= QUIZ ================= */
+
+.quiz-question{
+    font-weight:bold;
+
+    font-size:19px;
+
+    margin-bottom:10px;
+}
+
+.option{
+    width:100%;
+
+    text-align:left;
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    padding:14px;
+
+    border-radius:10px;
+
+    margin-top:9px;
+}
+
+.option:hover{
+    border-color:var(--primary);
+
+    background:#f8faff;
+}
+
+.correct{
+    background:#f0fdf4!important;
+
+    border-color:
+    var(--green)!important;
+}
+
+.wrong{
+    background:#fef2f2!important;
+
+    border-color:
+    var(--red)!important;
+}
+
+.result{
+    font-weight:bold;
+
+    margin-top:15px;
+}
+
+
+/* ================= PROGRESS ================= */
+
+.progress{
+    height:12px;
+
+    background:#e5e7eb;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    margin-top:10px;
+}
+
+.fill{
+    height:100%;
+
+    width:0%;
+
+    background:var(--primary);
+
+    transition:.4s;
+}
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+
+    gap:15px;
+}
+
+.stat{
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    padding:22px;
+}
+
+.stat-number{
+    font-size:32px;
+
+    font-weight:900;
+
+    color:var(--primary);
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#111827;
+
+    color:#cbd5e1;
+
+    text-align:center;
+
+    padding:35px;
+}
+
+footer strong{
+    color:white;
+
+    font-size:20px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:650px){
+
+    .search{
+        flex-direction:column;
+    }
+
+    .hero{
+        padding-top:55px;
+    }
+
+    .lesson-head h1{
+        font-size:28px;
+    }
+
+}
+
 </style>
+
 </head>
+
 
 <body>
 
+
+<!-- =====================================================
+HEADER
+===================================================== -->
+
 <header>
+
 <div class="nav">
-<div class="logo">Study<span>Hub</span> 📚</div>
-<div class="navlinks">
-<a href="#grades">Grades</a>
-<a href="#subjects">Subjects</a>
-<a href="#chapters">Chapters</a>
-<a href="#quiz">Quiz</a>
-<a href="#progress">Progress</a>
+
+<div class="logo">
+Nex<span>ora</span>
 </div>
-<button class="icon" onclick="darkMode()">🌙</button>
+
+<div>
+
+<button onclick="home()">
+Home
+</button>
+
+<button onclick="progressPage()">
+Progress
+</button>
+
 </div>
+
+</div>
+
 </header>
 
-<section class="hero">
-<div class="heroInner">
-<h1>Study smarter.<br><span>Achieve more.</span></h1>
+
+<!-- =====================================================
+HOME
+===================================================== -->
+
+<section
+id="homeScreen"
+class="screen active"
+>
+
+<div class="hero">
+
+<div class="badge">
+CBSE / NCERT-STYLE LEARNING
+</div>
+
+<h1>
+Learn.
+<span>Understand.</span>
+Master.
+</h1>
+
 <p>
-StudyHub is your learning space for Grades 5–10.
-Choose your exact grade, subject and chapter, then learn,
-practice and test yourself.
+
+Nexora is a learning platform for
+Grades 6–10 with structured lessons,
+examples, practice, quizzes and
+progress tracking.
+
 </p>
-<button class="btn" onclick="go('grades')">Start Learning 🚀</button>
-<button class="btn secondary" onclick="go('quiz')">Take Quiz 🧠</button>
+
+
+<div class="search">
+
+<input
+id="searchBox"
+placeholder="Search a chapter..."
+>
+
+<button
+class="primary"
+onclick="searchChapter()"
+>
+
+Search
+
+</button>
+
 </div>
-</section>
+
+</div>
+
 
 <div class="container">
+
+<div class="title">
+
+<h2>
+Choose Your Grade
+</h2>
+
+<p>
+Grades 6–10
+</p>
+
+</div>
+
+
+<div class="grades">
+
+
+<div
+class="grade"
+onclick="gradePage(6)"
+>
+
+<div class="grade-number">
+6
+</div>
+
+<p>
+Grade 6
+</p>
+
+</div>
+
+
+<div
+class="grade"
+onclick="gradePage(7)"
+>
+
+<div class="grade-number">
+7
+</div>
+
+<p>
+Grade 7
+</p>
+
+</div>
+
+
+<div
+class="grade"
+onclick="gradePage(8)"
+>
+
+<div class="grade-number">
+8
+</div>
+
+<p>
+Grade 8
+</p>
+
+</div>
+
+
+<div
+class="grade"
+onclick="gradePage(9)"
+>
+
+<div class="grade-number">
+9
+</div>
+
+<p>
+Grade 9 • NEW
+</p>
+
+</div>
+
+
+<div
+class="grade"
+onclick="gradePage(10)"
+>
+
+<div class="grade-number">
+10
+</div>
+
+<p>
+Grade 10
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+GRADE
+===================================================== -->
+
+<section
+id="gradeScreen"
+class="screen"
+>
+
+<div class="container">
+
+<button
+class="back"
+onclick="home()"
+>
+
+← Home
+
+</button>
+
+
+<div class="title">
+
+<h2 id="gradeTitle"></h2>
+
+<p>
+Choose a subject
+</p>
+
+</div>
+
+
+<div
+id="subjects"
+class="subjects"
+></div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+SUBJECT
+===================================================== -->
+
+<section
+id="subjectScreen"
+class="screen"
+>
+
+<div class="container">
+
+<button
+class="back"
+onclick="gradePage(currentGrade)"
+>
+
+← Subjects
+
+</button>
+
+
+<div class="title">
+
+<h2 id="subjectTitle"></h2>
+
+<p>
+Choose a chapter
+</p>
+
+</div>
+
+
+<div
+id="chapters"
+class="chapters"
+></div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+LESSON
+===================================================== -->
+
+<section
+id="lessonScreen"
+class="screen"
+>
+
+<div class="container">
+
+<button
+class="back"
+onclick="subjectPage(currentSubject)"
+>
+
+← Chapters
+
+</button>
+
+
+<div class="lesson">
+
+
+<div class="lesson-head">
+
+<small id="lessonSubject"></small>
+
+<h1 id="lessonTitle"></h1>
+
+</div>
+
+
+<!-- EXPLANATION -->
+
+<div class="lesson-card">
+
+<h2>
+📖 Expanded Explanation
+</h2>
+
+<div id="explanation"></div>
+
+</div>
+
+
+<!-- CONCEPTS -->
+
+<div class="lesson-card">
+
+<h2>
+🧠 Key Concepts
+</h2>
+
+<div id="concepts"></div>
+
+</div>
+
+
+<!-- EXAMPLE -->
+
+<div class="lesson-card">
+
+<h2>
+💡 Example
+</h2>
+
+<div
+id="example"
+class="example"
+></div>
+
+</div>
+
+
+<!-- IMPORTANT -->
+
+<div class="lesson-card">
+
+<h2>
+📌 Important Points
+</h2>
+
+<div id="important"></div>
+
+</div>
+
+
+<!-- MISTAKES -->
+
+<div class="lesson-card">
+
+<h2>
+⚠️ Common Mistakes
+</h2>
+
+<div
+id="mistakes"
+class="warning"
+></div>
+
+</div>
+
+
+<!-- PRACTICE -->
+
+<div class="lesson-card">
+
+<h2>
+📝 Practice
+</h2>
+
+<div id="practice"></div>
+
+</div>
+
+
+<!-- QUIZ -->
+
+<div class="lesson-card">
+
+<h2>
+🏆 Chapter Quiz
+</h2>
+
+<div
+id="question"
+class="quiz-question"
+></div>
+
+<div id="options"></div>
+
+<div
+id="result"
+class="result"
+></div>
+
+</div>
+
+
+<!-- CHAPTER PROGRESS -->
+
+<div class="lesson-card">
+
+<h2>
+📊 Chapter Progress
+</h2>
+
+<div class="progress">
+
+<div
+id="chapterFill"
+class="fill"
+></div>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PROGRESS
+===================================================== -->
+
+<section
+id="progressScreen"
+class="screen"
+>
+
+<div class="container">
+
+<button
+class="back"
+onclick="home()"
+>
+
+← Home
+
+</button>
+
+
+<div class="title">
+
+<h2>
+📊 Your Progress
+</h2>
+
+<p>
+Your progress is saved automatically
+on this device.
+</p>
+
+</div>
+
+
 <div class="stats">
-<div class="stat"><strong>5–10</strong>Grades</div>
-<div class="stat"><strong>5</strong>Subjects</div>
-<div class="stat"><strong id="totalChapters">0</strong>Chapters</div>
-<div class="stat"><strong id="completed">0</strong>Completed</div>
-<div class="stat"><strong id="xp">0</strong>XP</div>
-</div>
+
+
+<div class="stat">
+
+<div
+id="completed"
+class="stat-number"
+>
+0
 </div>
 
-<section class="section" id="grades">
-<div class="container">
-<h2 class="title">🎓 Choose Your Grade</h2>
-<p class="subtitle">Your grade now controls the chapters you see.</p>
+<p>
+Completed Chapters
+</p>
 
-<input class="search" id="search" placeholder="🔎 Search..." oninput="searchCards()">
-
-<div class="gradeGrid" id="gradeGrid"></div>
 </div>
+
+
+<div class="stat">
+
+<div
+id="correct"
+class="stat-number"
+>
+0
+</div>
+
+<p>
+Correct Answers
+</p>
+
+</div>
+
+
+<div class="stat">
+
+<div
+id="accuracy"
+class="stat-number"
+>
+0%
+</div>
+
+<p>
+Quiz Accuracy
+</p>
+
+</div>
+
+
+</div>
+
+
+<div
+class="lesson-card"
+style="margin-top:20px"
+>
+
+<h2>
+Overall Progress
+</h2>
+
+<div class="progress">
+
+<div
+id="overall"
+class="fill"
+></div>
+
+</div>
+
+<p id="progressText"></p>
+
+</div>
+
+</div>
+
 </section>
 
-<section class="section" id="subjects">
-<div class="container">
 
-<div class="selection">
-<h2>Selected: <span id="selected">Choose a grade</span></h2>
-<p>Choose a subject below.</p>
-</div>
-
-<h2 class="title">📚 Subjects</h2>
-<div class="subjectGrid" id="subjectGrid"></div>
-
-</div>
-</section>
-
-<section class="section" id="chapters">
-<div class="container">
-<h2 class="title">📖 Chapters</h2>
-<p class="subtitle" id="chapterInfo">Choose a grade and subject.</p>
-<div class="chapterGrid" id="chapterGrid"></div>
-</div>
-</section>
-
-<section class="section">
-<div class="container">
-<div class="note" id="notes">
-<h2>📚 Study Notes</h2>
-<p>Select a chapter to begin.</p>
-</div>
-</div>
-</section>
-
-<section class="section" id="practice">
-<div class="container">
-<h2 class="title">✍️ Practice</h2>
-<p class="subtitle">Practice the subject you selected.</p>
-<div class="note" id="practiceBox">
-<p>Select a chapter first.</p>
-</div>
-</div>
-</section>
-
-<section class="section" id="quiz">
-<div class="container">
-<h2 class="title">🧠 Quiz</h2>
-<p class="subtitle">Test yourself and earn XP.</p>
-<div class="quiz">
-<div id="quizArea"></div>
-<button class="btn hidden" id="next" onclick="nextQuestion()">Next →</button>
-<p id="score"></p>
-</div>
-</div>
-</section>
-
-<section class="section" id="progress">
-<div class="container">
-<h2 class="title">📊 Your Progress</h2>
-<div class="note">
-<h2>🏆 Level <span id="level">1</span></h2>
-<p>Your progress is saved in your browser.</p>
-<div class="track"><div class="fill" id="fill"></div></div>
-<strong id="xpText">0 XP</strong>
-<br><br>
-<button class="btn" onclick="resetProgress()">Reset Progress</button>
-</div>
-</div>
-</section>
-
-<section class="section">
-<div class="container">
-<div class="assistant">
-<h2>🤖 Study Assistant</h2>
-<p>Ask for a simple explanation.</p>
-<div class="chat">
-<div class="messages" id="messages">
-<div class="msg bot">👋 Hey! Ask me about your studies.</div>
-</div>
-<input class="chatInput" id="chatInput"
-placeholder="Example: Explain acceleration"
-onkeydown="if(event.key==='Enter')ask()">
-<button class="btn" onclick="ask()">Ask 🤖</button>
-</div>
-</div>
-</div>
-</section>
+<!-- =====================================================
+FOOTER
+===================================================== -->
 
 <footer>
-<strong>StudyHub 📚</strong>
-<p>Learn smarter. Learn better.</p>
-<small>Created by Adwaith</small>
+
+<strong>
+Nexora
+</strong>
+
+<p>
+Learn. Understand. Master.
+</p>
+
+<br>
+
+<p>
+CBSE / NCERT-style • Grades 6–10
+</p>
+
+<p>
+No AI • No API • No account required
+</p>
+
 </footer>
+
 
 <script>
 
+
 /* =====================================================
-   GRADE-SPECIFIC CURRICULUM
-   ===================================================== */
+NEXORA CURRICULUM DATABASE
+
+The structure supports:
+
+Grade
+↓
+Subject
+↓
+Chapter
+↓
+Explanation
+↓
+Concepts
+↓
+Examples
+↓
+Important points
+↓
+Common mistakes
+↓
+Practice
+↓
+Quiz
+
+The chapter database should be populated
+from the current official CBSE/NCERT
+curriculum and textbooks.
+===================================================== */
+
+
+/* =====================================================
+CHAPTER BUILDER
+===================================================== */
+
+function createChapter(
+    title,
+    description
+){
+
+return{
+
+    title:title,
+
+    description:description,
+
+    explanation:
+    description+
+    " Nexora presents this topic through "
+    +"conceptual understanding, examples, "
+    +"application and reasoning.",
+
+    concepts:[
+        "Core concept",
+        "Understanding",
+        "Application",
+        "Reasoning",
+        "Real-life connection"
+    ],
+
+    example:
+    "Example: Begin by identifying the "
+    +"information given, understand the "
+    +"concept involved, apply the correct "
+    +"method and check your result.",
+
+    important:[
+        "Understand the concept before memorising.",
+        "Connect the idea with examples.",
+        "Practise regularly.",
+        "Check your answer."
+    ],
+
+    mistakes:[
+        "Memorising without understanding.",
+        "Skipping important steps.",
+        "Not checking the final answer."
+    ],
+
+    practice:[
+        "Explain the main concept in your own words.",
+        "Give one example related to this topic.",
+        "Apply the concept to a new situation."
+    ],
+
+    quiz:{
+        question:
+        "What is an important part of learning this topic?",
+
+        options:[
+            "Understanding and applying concepts",
+            "Memorising without understanding",
+            "Skipping examples",
+            "Guessing answers"
+        ],
+
+        answer:0
+    }
+
+};
+
+}
+
+
+/* =====================================================
+CURRICULUM
+
+These are starter entries.
+
+The final version should replace these
+with the fully verified current
+CBSE/NCERT chapter database.
+===================================================== */
 
 const curriculum={
 
-5:{
-Maths:[
-"Numbers and Place Value","Four Operations","Factors and Multiples",
-"Fractions","Decimals","Geometry","Measurement","Perimeter and Area",
-"Angles","Data Handling"
-],
-Science:[
-"Plants","Animals","Human Body","Food and Nutrition","Materials",
-"States of Matter","Force and Motion","Light and Shadows",
-"Sound","Our Environment"
-],
-"Social Science":[
-"Maps and Directions","Our Earth","Landforms","India",
-"Government","Communities","Natural Resources","Transport",
-"Communication","Our Heritage"
-],
-English:[
-"Grammar","Nouns and Pronouns","Verbs","Adjectives",
-"Tenses","Vocabulary","Reading Comprehension","Writing",
-"Poetry","Creative Writing"
-],
-French:[
-"Greetings","Alphabet and Numbers","Articles","Nouns",
-"Adjectives","Family","School","Days and Months",
-"Basic Verbs","Everyday Vocabulary"
-]
-},
+
+/* ================= GRADE 6 ================= */
 
 6:{
-Maths:[
-"Knowing Our Numbers","Whole Numbers","Playing with Numbers",
-"Basic Geometry","Integers","Fractions","Decimals",
-"Ratio and Proportion","Mensuration","Data Handling"
+
+"Mathematics":[
+
+createChapter(
+"Numbers and Number Sense",
+"Understanding numbers, operations and mathematical reasoning."
+),
+
+createChapter(
+"Patterns and Relationships",
+"Recognising patterns and expressing mathematical relationships."
+)
+
 ],
-Science:[
-"Food","Components of Food","Fibre to Fabric","Sorting Materials",
-"Separation of Substances","Changes Around Us","Getting to Know Plants",
-"Body Movements","Living Organisms","Motion and Measurement",
-"Light","Electricity","Air Around Us","Water","Garbage"
+
+"Science":[
+
+createChapter(
+"The Wonderful World of Science",
+"Exploring observation, questions, investigations and scientific thinking."
+),
+
+createChapter(
+"Diversity in the Living World",
+"Understanding the variety of living organisms."
+)
+
 ],
+
 "Social Science":[
-"History and Sources","Early Civilisations","Kingdoms",
-"Medieval India","Geography","Globe and Maps","Landforms",
-"Government","Local Government","Rural Administration",
-"Urban Administration","Livelihoods"
+
+createChapter(
+"Locating Places on Earth",
+"Understanding maps, directions and geographical locations."
+)
+
 ],
-English:[
-"Grammar","Tenses","Nouns","Pronouns","Adjectives",
-"Adverbs","Prepositions","Comprehension","Writing",
-"Literature","Vocabulary"
+
+"English":[
+
+createChapter(
+"Reading and Communication",
+"Developing reading comprehension, vocabulary and communication."
+)
+
 ],
-French:[
-"Greetings","Introductions","Numbers","Articles",
-"Possessive Adjectives","School","Family","Colours",
-"Verbs","Daily Activities"
+
+"French":[
+
+createChapter(
+"French Language Foundations",
+"Building vocabulary, grammar, reading and communication skills."
+)
+
 ]
+
 },
+
+
+/* ================= GRADE 7 ================= */
 
 7:{
-Maths:[
-"Integers","Fractions and Decimals","Data Handling",
-"Simple Equations","Lines and Angles","The Triangle",
-"Comparing Quantities","Rational Numbers","Algebraic Expressions",
-"Exponents","Symmetry","Visualising Solid Shapes"
+
+"Mathematics":[
+
+createChapter(
+"Integers",
+"Understanding positive and negative numbers."
+),
+
+createChapter(
+"Fractions and Decimals",
+"Working with fractions, decimals and mathematical operations."
+)
+
 ],
-Science:[
-"Nutrition in Plants","Nutrition in Animals","Fibre to Fabric",
-"Heat","Acids Bases and Salts","Physical and Chemical Changes",
-"Weather and Climate","Winds Storms and Cyclones",
-"Soil","Respiration","Transportation","Reproduction in Plants",
-"Motion and Time","Electric Current","Light","Forests","Wastewater"
+
+"Science":[
+
+createChapter(
+"Scientific Exploration",
+"Using observation and evidence to understand the natural world."
+)
+
 ],
+
 "Social Science":[
-"Tracing Changes Through Time","New Kings and Kingdoms",
-"The Delhi Sultans","The Mughal Empire","Architecture",
-"Environment","Inside Our Earth","Air","Water",
-"Natural Vegetation","Human Environment","Markets",
-"State Government","Understanding Media","Markets Around Us"
+
+createChapter(
+"Geographical Diversity",
+"Understanding geographical features and human life."
+)
+
 ],
-English:[
-"Grammar","Tenses","Modals","Subject Verb Agreement",
-"Reported Speech","Prepositions","Comprehension","Writing",
-"Vocabulary","Literature"
+
+"English":[
+
+createChapter(
+"Reading and Literary Understanding",
+"Developing comprehension and literary understanding."
+)
+
 ],
-French:[
-"Articles","Possessive Adjectives","Demonstrative Adjectives",
-"Prepositions","Family","School","Food","Daily Routine",
-"Present Tense","Passé Composé Introduction"
+
+"French":[
+
+createChapter(
+"French Language Foundations",
+"Developing vocabulary, grammar and communication."
+)
+
 ]
+
 },
+
+
+/* ================= GRADE 8 ================= */
 
 8:{
-Maths:[
-"Rational Numbers","Linear Equations","Understanding Quadrilaterals",
-"Practical Geometry","Data Handling","Squares and Square Roots",
-"Cubes and Cube Roots","Comparing Quantities",
-"Algebraic Expressions","Visualising Solid Shapes",
-"Mensuration","Exponents and Powers","Direct and Inverse Proportion",
-"Factorisation","Introduction to Graphs","Playing with Numbers"
+
+"Mathematics":[
+
+createChapter(
+"Number and Algebraic Thinking",
+"Developing mathematical reasoning and algebraic ideas."
+)
+
 ],
-Science:[
-"Crop Production","Microorganisms","Coal and Petroleum",
-"Combustion","Conservation of Plants","Cell Structure",
-"Reproduction","Force and Pressure","Friction",
-"Sound","Chemical Effects of Electric Current",
-"Light","Stars and Solar System","Pollution"
+
+"Science":[
+
+createChapter(
+"Exploring the Natural World",
+"Understanding scientific observation and investigation."
+)
+
 ],
+
 "Social Science":[
-"How When and Where","From Trade to Territory",
-"Ruling the Countryside","Tribals Dikus and Vision",
-"Revolt of 1857","Colonialism and Cities",
-"Weavers Iron Smelters","Civilising the Native",
-"India After Independence","Resources","Land Soil Water",
-"Agriculture","Industries","Human Resources",
-"The Indian Constitution","Understanding Secularism",
-"Parliament and Laws","Judiciary","Social Justice"
+
+createChapter(
+"Understanding Society",
+"Exploring people, places, institutions and history."
+)
+
 ],
-English:[
-"Grammar","Tenses","Active and Passive Voice","Reported Speech",
-"Clauses","Comprehension","Vocabulary","Formal Writing",
-"Creative Writing","Literature"
+
+"English":[
+
+createChapter(
+"Reading and Communication",
+"Developing comprehension and analytical skills."
+)
+
 ],
-French:[
-"Articles","Possessive Adjectives","Demonstrative Adjectives",
-"Prepositions","Imperative","Passé Composé","Reflexive Verbs",
-"Question Formation","Vocabulary","Conversation"
+
+"French":[
+
+createChapter(
+"French Language Development",
+"Developing vocabulary, grammar and communication."
+)
+
 ]
+
 },
+
+
+/* =====================================================
+GRADE 9 — NEW CURRICULUM
+===================================================== */
 
 9:{
-Maths:[
-"Number Systems","Polynomials","Coordinate Geometry",
-"Linear Equations in Two Variables","Introduction to Euclid's Geometry",
-"Lines and Angles","Triangles","Quadrilaterals","Circles",
-"Heron's Formula","Surface Areas and Volumes","Statistics","Probability"
+
+"Mathematics":[
+
+createChapter(
+"Number Systems",
+"Exploring real numbers and mathematical reasoning."
+),
+
+createChapter(
+"Polynomials",
+"Understanding polynomial expressions and operations."
+),
+
+createChapter(
+"Coordinate Geometry",
+"Representing mathematical relationships using coordinates."
+),
+
+createChapter(
+"Linear Equations",
+"Understanding equations and mathematical relationships."
+),
+
+createChapter(
+"Geometry and Geometric Reasoning",
+"Developing geometric reasoning through properties and constructions."
+),
+
+createChapter(
+"Mensuration",
+"Understanding measurement of geometric figures."
+),
+
+createChapter(
+"Data and Probability",
+"Interpreting data and developing probabilistic thinking."
+)
+
 ],
-Science:[
-"Nature of Matter","Is Matter Around Us Pure","Atoms and Molecules",
-"Structure of the Atom","Fundamental Unit of Life",
-"Tissues","Motion","Force and Laws of Motion",
-"Gravitation","Work and Energy","Sound",
-"Improvement in Food Resources","Natural Resources"
+
+
+"Science":[
+
+createChapter(
+"Exploration of the Natural World",
+"Building scientific curiosity through observation and investigation."
+),
+
+createChapter(
+"Cell: The Fundamental Unit of Life",
+"Understanding cells as the structural and functional units of life."
+),
+
+createChapter(
+"Motion and Force",
+"Exploring motion, forces and physical interactions."
+),
+
+createChapter(
+"Matter and Its Interactions",
+"Understanding matter and its properties."
+),
+
+createChapter(
+"Energy and Its Transformations",
+"Exploring forms of energy and energy changes."
+),
+
+createChapter(
+"Living Systems",
+"Understanding organisation and processes in living organisms."
+)
+
 ],
+
+
 "Social Science":[
-"The French Revolution","Socialism in Europe",
-"Nazism and Rise of Hitler","Forest Society",
-"Pastoralists in Modern World","India Size and Location",
-"Physical Features","Drainage","Climate",
-"Natural Vegetation","Population","Democracy",
-"Constitutional Design","Electoral Politics",
-"Working of Institutions","Democratic Rights",
-"People as Resource","Poverty","Food Security"
+
+createChapter(
+"Grade 9 Social Science — New Curriculum",
+"Space reserved for the verified chapters of the newly released Grade 9 Social Science curriculum."
+)
+
 ],
-English:[
-"Reading Comprehension","Grammar","Tenses","Modals",
-"Subject Verb Agreement","Reported Speech","Writing",
-"Descriptive Writing","Story Writing","Literature"
+
+
+"English":[
+
+createChapter(
+"Grade 9 English — New Curriculum",
+"Developing reading, writing, language and literary competencies."
+),
+
+createChapter(
+"Reading and Interpretation",
+"Developing deeper comprehension and interpretation."
+),
+
+createChapter(
+"Writing and Communication",
+"Developing clear and effective written communication."
+)
+
 ],
-French:[
-"Articles","Possessive Adjectives","Demonstrative Adjectives",
-"Prepositions of Place","Imperative","Passé Composé with Avoir",
-"Savoir vs Connaître","Question Words","Pronouns","Conversation"
+
+
+"French":[
+
+createChapter(
+"French — Grade 9 CBSE Course",
+"Developing vocabulary, grammar, reading, writing and communication."
+)
+
 ]
+
 },
 
+
+/* ================= GRADE 10 ================= */
+
 10:{
-Maths:[
-"Real Numbers","Polynomials","Pair of Linear Equations",
-"Quadratic Equations","Arithmetic Progressions","Triangles",
-"Coordinate Geometry","Introduction to Trigonometry",
-"Applications of Trigonometry","Circles","Areas Related to Circles",
-"Surface Areas and Volumes","Statistics","Probability"
+
+"Mathematics":[
+
+createChapter(
+"Real Numbers",
+"Understanding rational and irrational numbers."
+),
+
+createChapter(
+"Polynomials",
+"Working with polynomial expressions and identities."
+),
+
+createChapter(
+"Pair of Linear Equations",
+"Solving and interpreting pairs of linear equations."
+)
+
 ],
-Science:[
-"Chemical Reactions","Acids Bases and Salts","Metals and Non-metals",
-"Carbon Compounds","Periodic Classification",
-"Life Processes","Control and Coordination","How Organisms Reproduce",
-"Heredity","Light","Human Eye","Electricity","Magnetic Effects",
-"Sources of Energy","Our Environment","Sustainable Management"
+
+"Science":[
+
+createChapter(
+"Chemical Reactions",
+"Understanding chemical reactions and their representation."
+),
+
+createChapter(
+"Life Processes",
+"Understanding essential processes in living organisms."
+),
+
+createChapter(
+"Light",
+"Understanding reflection, refraction and optical phenomena."
+)
+
 ],
+
 "Social Science":[
-"The Rise of Nationalism in Europe","Nationalism in India",
-"The Making of a Global World","The Age of Industrialisation",
-"Print Culture","Resources and Development","Forest and Wildlife",
-"Water Resources","Agriculture","Minerals and Energy",
-"Manufacturing Industries","Lifelines","Power Sharing",
-"Federalism","Gender Religion and Caste","Political Parties",
-"Outcomes of Democracy","Development","Sectors of Economy",
-"Money and Credit","Globalisation","Consumer Rights"
+
+createChapter(
+"History, Geography, Political Science and Economics",
+"Understanding major areas of social science and their connections."
+)
+
 ],
-English:[
-"Reading Comprehension","Grammar","Tenses","Modals",
-"Reported Speech","Subject Verb Agreement","Formal Letters",
-"Analytical Paragraph","Literature","Vocabulary"
+
+"English":[
+
+createChapter(
+"English Language and Literature",
+"Developing reading, writing, grammar and literary analysis."
+)
+
 ],
-French:[
-"Articles","Possessive Adjectives","Demonstrative Adjectives",
-"Prepositions","Imperative","Passé Composé","Imparfait",
-"Savoir vs Connaître","Pronouns","Conversation","Writing"
+
+"French":[
+
+createChapter(
+"French — CBSE Course",
+"Developing communication, vocabulary and grammar."
+)
+
 ]
+
 }
 
 };
 
 
 /* =====================================================
-   SUBJECT ICONS
-   ===================================================== */
+APP STATE
+===================================================== */
 
-const icons={
-Maths:"🧮",
-Science:"🔬",
-"Social Science":"🌍",
-English:"📖",
-French:"🇫🇷"
-};
+let currentGrade=6;
+
+let currentSubject="";
+
+let currentChapter=0;
 
 
-/* =====================================================
-   NOTES
-   ===================================================== */
+let completed=
+Number(
+localStorage.getItem("nexoraCompleted")
+) || 0;
 
-const notes={
 
-"Number Systems":`
-<h2>🧮 Number Systems</h2>
-<p>Number systems classify numbers according to their properties.</p>
-<h3>Natural Numbers</h3>
-<p>Counting numbers beginning with 1.</p>
-<h3>Whole Numbers</h3>
-<p>Natural numbers together with zero.</p>
-<h3>Integers</h3>
-<p>Positive numbers, negative numbers and zero.</p>
-<h3>Rational Numbers</h3>
-<p>Numbers expressible as p/q where q is not zero.</p>`,
+let correct=
+Number(
+localStorage.getItem("nexoraCorrect")
+) || 0;
 
-"Polynomials":`
-<h2>✏️ Polynomials</h2>
-<p>A polynomial is an algebraic expression made from variables,
-coefficients and non-negative integer powers.</p>
-<div class="formula">Example: 3x² + 5x − 2</div>
-<h3>Degree</h3>
-<p>The highest power of the variable is the degree.</p>`,
 
-"Algebra":`
-<h2>✏️ Algebra</h2>
-<p>Algebra uses symbols and variables to represent numbers.</p>
-<div class="formula">(a+b)² = a² + 2ab + b²</div>
-<div class="formula">(a-b)² = a² − 2ab + b²</div>
-<div class="formula">(a+b)(a-b) = a² − b²</div>`,
-
-"Linear Equations":`
-<h2>📈 Linear Equations</h2>
-<p>A linear equation has a variable whose highest power is 1.</p>
-<div class="formula">ax + b = c</div>
-<p>Keep both sides balanced while isolating the variable.</p>`,
-
-"Motion":`
-<h2>⚡ Motion</h2>
-<p>Motion occurs when an object's position changes with time.</p>
-<div class="formula">Speed = Distance ÷ Time</div>
-<div class="formula">Acceleration = Change in velocity ÷ Time</div>
-<p>Velocity includes both magnitude and direction.</p>`,
-
-"Force and Laws of Motion":`
-<h2>🧲 Force and Laws of Motion</h2>
-<p>A force is a push or pull that can change motion.</p>
-<div class="formula">F = ma</div>
-<p>Newton's laws describe the relationship between force,
-mass and motion.</p>`,
-
-"Fundamental Unit of Life":`
-<h2>🧬 The Cell</h2>
-<p>The cell is the basic structural and functional unit of life.</p>
-<ul>
-<li>Nucleus — contains genetic material.</li>
-<li>Cell membrane — controls movement of substances.</li>
-<li>Cytoplasm — site of many cellular activities.</li>
-</ul>`,
-
-"Statistics":`
-<h2>📊 Statistics</h2>
-<div class="formula">Mean = Sum of observations ÷ Number of observations</div>
-<p>Median is the middle value after arranging the data.</p>
-<p>Mode is the value that occurs most frequently.</p>`,
-
-"Probability":`
-<h2>🎲 Probability</h2>
-<p>Probability measures how likely an event is.</p>
-<div class="formula">P(E) = Favourable outcomes ÷ Total outcomes</div>`,
-
-"Triangles":`
-<h2>🔺 Triangles</h2>
-<p>A triangle has three sides and three angles.</p>
-<div class="formula">Sum of interior angles = 180°</div>
-<p>Triangles can be classified by sides and angles.</p>`,
-
-"Articles":`
-<h2>🇫🇷 French Articles</h2>
-<p>Common definite articles include le, la and les.</p>
-<p>Common indefinite articles include un, une and des.</p>`,
-
-"Passé Composé":`
-<h2>🇫🇷 Passé Composé</h2>
-<p>Passé composé is commonly used for completed actions in the past.</p>
-<div class="formula">Subject + helping verb + past participle</div>`,
-
-"Environment":`
-<h2>🌱 Environment</h2>
-<p>The environment contains living organisms and non-living
-conditions around them.</p>
-<p>Conservation helps protect ecosystems and resources.</p>`
-
-};
+let total=
+Number(
+localStorage.getItem("nexoraTotal")
+) || 0;
 
 
 /* =====================================================
-   STATE
-   ===================================================== */
-
-let selectedGrade=null;
-let selectedSubject=null;
-let selectedChapter=null;
-
-let xp=Number(localStorage.getItem("shXP")||0);
-let completed=Number(localStorage.getItem("shCompleted")||0);
-
-let quizIndex=0;
-let quizScore=0;
-let answered=false;
-
-
-/* =====================================================
-   GRADES
-   ===================================================== */
-
-function renderGrades(){
-
-const box=document.getElementById("gradeGrid");
-
-for(let g=5;g<=10;g++){
-
-box.innerHTML+=`
-<div class="card grade searchable" onclick="selectGrade(${g})">
-<div class="gradeNum">${g}</div>
-<h3>Grade ${g}</h3>
-<p>Explore Grade ${g} subjects and chapters.</p>
-</div>`;
-
-}
-
-}
-
-function selectGrade(g){
-
-selectedGrade=g;
-
-document.getElementById("selected").innerText=
-"Grade "+g;
-
-renderSubjects();
-
-go("subjects");
-
-}
-
-
-/* =====================================================
-   SUBJECTS
-   ===================================================== */
-
-function renderSubjects(){
-
-const box=document.getElementById("subjectGrid");
-box.innerHTML="";
-
-Object.keys(curriculum[selectedGrade]).forEach(subject=>{
-
-box.innerHTML+=`
-<div class="card searchable">
-<div class="subjectIcon">${icons[subject]}</div>
-<h3>${subject}</h3>
-<p>${curriculum[selectedGrade][subject].length} chapters</p>
-<button class="btn" onclick="selectSubject('${subject}')">
-Explore →
-</button>
-</div>`;
-
-});
-
-}
-
-function selectSubject(s){
-
-selectedSubject=s;
-
-const chapters=curriculum[selectedGrade][s];
-
-document.getElementById("chapterInfo").innerText=
-"Grade "+selectedGrade+" • "+s+" • "+chapters.length+" chapters";
-
-const box=document.getElementById("chapterGrid");
-box.innerHTML="";
-
-chapters.forEach(ch=>{
-
-box.innerHTML+=`
-<div class="card searchable">
-<h3>${icons[s]} ${ch}</h3>
-<p>Study this Grade ${selectedGrade} chapter.</p>
-<button class="btn" onclick="openChapter('${escapeJS(ch)}')">
-Open Chapter
-</button>
-</div>`;
-
-});
-
-go("chapters");
-
-}
-
-
-/* =====================================================
-   CHAPTER
-   ===================================================== */
-
-function openChapter(ch){
-
-selectedChapter=ch;
-
-let content=notes[ch];
-
-if(!content){
-
-content=`
-<h2>${icons[selectedSubject]} ${ch}</h2>
-
-<p>
-This is the Grade ${selectedGrade} ${selectedSubject} chapter
-inside StudyHub.
-</p>
-
-<h3>📌 What to study</h3>
-
-<ul>
-<li>Learn the important definitions.</li>
-<li>Understand the main concepts.</li>
-<li>Study worked examples.</li>
-<li>Practise questions without looking at the solution.</li>
-<li>Review mistakes after practice.</li>
-</ul>
-
-<h3>💡 StudyHub method</h3>
-
-<p>
-Read → understand → recall → practise → test yourself.
-</p>
-`;
-
-}
-
-document.getElementById("notes").innerHTML=
-content+
-`
-<br>
-<button class="btn" onclick="completeChapter()">✓ Complete</button>
-<button class="btn" onclick="practice()">✍️ Practice</button>
-`;
-
-go("notes");
-
-}
-
-
-/* =====================================================
-   PRACTICE
-   ===================================================== */
-
-function practice(){
-
-if(!selectedChapter)return;
-
-const prompts={
-Maths:"Solve a problem from "+selectedChapter+" and show every step.",
-Science:"Explain one important concept from "+selectedChapter+" in your own words.",
-"Social Science":"Write five important facts about "+selectedChapter+".",
-English:"Write a short answer explaining an important idea from "+selectedChapter+".",
-French:"Write five examples related to "+selectedChapter+"."
-};
-
-document.getElementById("practiceBox").innerHTML=`
-<h2>✍️ Practice Task</h2>
-<p style="font-size:19px;margin:15px 0">${prompts[selectedSubject]}</p>
-<button class="btn" onclick="completeChapter()">✓ I Practised</button>
-`;
-
-go("practice");
-
-}
-
-
-/* =====================================================
-   PROGRESS
-   ===================================================== */
-
-function completeChapter(){
-
-if(!selectedChapter){
-alert("Choose a chapter first.");
-return;
-}
-
-xp+=20;
-completed++;
-
-localStorage.setItem("shXP",xp);
-localStorage.setItem("shCompleted",completed);
-
-updateProgress();
-
-alert("🔥 Chapter completed! +20 XP");
-
-}
-
-function updateProgress(){
-
-document.getElementById("xp").innerText=xp;
-document.getElementById("completed").innerText=completed;
-document.getElementById("xpText").innerText=xp+" XP";
-
-const level=Math.floor(xp/100)+1;
-
-document.getElementById("level").innerText=level;
-
-document.getElementById("fill").style.width=(xp%100)+"%";
-
-}
-
-function resetProgress(){
-
-if(!confirm("Reset all StudyHub progress?"))return;
-
-xp=0;
-completed=0;
-
-localStorage.removeItem("shXP");
-localStorage.removeItem("shCompleted");
-
-updateProgress();
-
-}
-
-
-/* =====================================================
-   QUIZ
-   ===================================================== */
-
-const quiz=[
-["What is the formula for speed?",["Distance ÷ Time","Time ÷ Distance","Mass × Time","Force ÷ Time"],0],
-["What is the sum of angles in a triangle?",["90°","180°","270°","360°"],1],
-["What is the mean of 2, 4 and 6?",["2","3","4","6"],2],
-["Which is the basic unit of life?",["Organ","Tissue","Cell","Atom"],2],
-["Which number is irrational?",["2","3/5","√2","8"],2],
-["Which French article is feminine singular?",["le","la","les","des"],1],
-["What does probability measure?",["Mass","Likelihood","Distance","Temperature"],1],
-["What does F = ma represent?",["Newton's second law","Ohm's law","Area formula","Speed formula"],0]
-];
-
-function startQuiz(){
-
-quizIndex=0;
-quizScore=0;
-loadQuestion();
-
-}
-
-function loadQuestion(){
-
-const q=quiz[quizIndex];
-
-document.getElementById("quizArea").innerHTML=
-`<div class="question">Question ${quizIndex+1}/${quiz.length}<br><br>${q[0]}</div>`;
-
-q[1].forEach((a,i)=>{
-
-document.getElementById("quizArea").innerHTML+=
-`<button class="answer" onclick="answer(${i},this)">${a}</button>`;
-
-});
-
-document.getElementById("score").innerText=
-"Score: "+quizScore;
-
-document.getElementById("next").classList.add("hidden");
-
-answered=false;
-
-}
-
-function answer(i,button){
-
-if(answered)return;
-
-answered=true;
-
-const q=quiz[quizIndex];
-const buttons=document.querySelectorAll(".answer");
-
-if(i===q[2]){
-button.classList.add("correct");
-quizScore++;
-xp+=10;
-}else{
-button.classList.add("wrong");
-buttons[q[2]].classList.add("correct");
-}
-
-localStorage.setItem("shXP",xp);
-updateProgress();
-
-document.getElementById("score").innerText=
-"Score: "+quizScore;
-
-document.getElementById("next").classList.remove("hidden");
-
-}
-
-function nextQuestion(){
-
-if(quizIndex<quiz.length-1){
-quizIndex++;
-loadQuestion();
-}else{
-
-document.getElementById("quizArea").innerHTML=`
-<h2>🎉 Quiz Complete!</h2>
-<p>You scored <strong>${quizScore}/${quiz.length}</strong>.</p>
-<br>
-<button class="btn" onclick="startQuiz()">Play Again</button>
-`;
-
-document.getElementById("next").classList.add("hidden");
-
-}
-
-}
-
-
-/* =====================================================
-   ASSISTANT
-   ===================================================== */
-
-function ask(){
-
-const input=document.getElementById("chatInput").value.trim();
-
-if(!input)return;
-
-const messages=document.getElementById("messages");
-
-messages.innerHTML+=
-`<div class="msg user">${safe(input)}</div>`;
-
-let t=input.toLowerCase();
-let response;
-
-if(t.includes("acceleration"))
-response="Acceleration is the rate of change of velocity. Formula: acceleration = change in velocity ÷ time.";
-
-else if(t.includes("speed"))
-response="Speed = distance ÷ time.";
-
-else if(t.includes("triangle"))
-response="The interior angles of a triangle add up to 180°.";
-
-else if(t.includes("mean"))
-response="Mean = sum of observations ÷ number of observations.";
-
-else if(t.includes("cell"))
-response="The cell is the basic structural and functional unit of life.";
-
-else if(t.includes("force"))
-response="Force is a push or pull. A common relationship is F = ma.";
-
-else if(t.includes("probability"))
-response="Probability measures how likely an event is. For equally likely outcomes, P(E) = favourable outcomes ÷ total outcomes.";
-
-else if(t.includes("french"))
-response="Tell me the French topic you need help with, such as articles, possessive adjectives or passé composé.";
-
-else
-response="Break the question into three parts: what do you know, what do you need to find, and which concept connects them.";
-
-messages.innerHTML+=
-`<div class="msg bot">🤖 ${response}</div>`;
-
-document.getElementById("chatInput").value="";
-
-messages.scrollTop=messages.scrollHeight;
-
-}
-
-
-/* =====================================================
-   SEARCH / DARK MODE / UTILITIES
-   ===================================================== */
-
-function searchCards(){
-
-const term=document.getElementById("search").value.toLowerCase();
-
-document.querySelectorAll(".searchable").forEach(x=>{
-x.style.display=
-x.innerText.toLowerCase().includes(term)?"":"none";
-});
-
-}
-
-function darkMode(){
-
-document.body.classList.toggle("dark");
-
-localStorage.setItem(
-"shDark",
-document.body.classList.contains("dark")
+SCREEN CONTROL
+===================================================== */
+
+function hideScreens(){
+
+document
+.querySelectorAll(".screen")
+.forEach(
+screen =>
+screen.classList.remove("active")
 );
 
 }
 
-function go(id){
 
-document.getElementById(id).scrollIntoView({
-behavior:"smooth"
-});
+function home(){
 
-}
+hideScreens();
 
-function safe(x){
+document
+.getElementById("homeScreen")
+.classList.add("active");
 
-return x.replace(/[&<>"']/g,m=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-}[m]));
-
-}
-
-function escapeJS(x){
-
-return x.replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+window.scrollTo(0,0);
 
 }
 
 
 /* =====================================================
-   START
-   ===================================================== */
+GRADE PAGE
+===================================================== */
 
-renderGrades();
+function gradePage(grade){
 
-let total=0;
+currentGrade=grade;
 
-for(let g=5;g<=10;g++){
-for(let s in curriculum[g]){
-total+=curriculum[g][s].length;
+hideScreens();
+
+document
+.getElementById("gradeScreen")
+.classList.add("active");
+
+
+document
+.getElementById("gradeTitle")
+.textContent=
+"Grade "+grade;
+
+
+const container=
+document.getElementById("subjects");
+
+container.innerHTML="";
+
+
+const icons={
+
+"Mathematics":"🔢",
+
+"Science":"🔬",
+
+"Social Science":"🌍",
+
+"English":"📖",
+
+"French":"🇫🇷"
+
+};
+
+
+Object.keys(
+curriculum[grade]
+).forEach(
+subject=>{
+
+const card=
+document.createElement("div");
+
+card.className="subject";
+
+
+card.innerHTML=`
+
+<div class="subject-icon">
+${icons[subject]}
+</div>
+
+<h3>
+${subject}
+</h3>
+
+<p>
+CBSE/NCERT-style lessons,
+examples, practice and quizzes.
+</p>
+
+<button
+class="primary"
+onclick="subjectPage('${subject}')"
+>
+View Chapters
+</button>
+
+`;
+
+
+container.appendChild(card);
+
+});
+
+window.scrollTo(0,0);
+
 }
+
+
+/* =====================================================
+SUBJECT PAGE
+===================================================== */
+
+function subjectPage(subject){
+
+currentSubject=subject;
+
+hideScreens();
+
+document
+.getElementById("subjectScreen")
+.classList.add("active");
+
+
+document
+.getElementById("subjectTitle")
+.textContent=
+"Grade "+
+currentGrade+
+" • "+
+subject;
+
+
+const container=
+document.getElementById("chapters");
+
+container.innerHTML="";
+
+
+curriculum[currentGrade]
+[subject]
+.forEach(
+(chapter,index)=>{
+
+const card=
+document.createElement("div");
+
+card.className="chapter";
+
+
+card.onclick=()=>{
+lessonPage(index);
+};
+
+
+card.innerHTML=`
+
+<small>
+CHAPTER ${index+1}
+</small>
+
+<h3>
+${chapter.title}
+</h3>
+
+<p>
+${chapter.description}
+</p>
+
+`;
+
+
+container.appendChild(card);
+
+});
+
+window.scrollTo(0,0);
+
 }
 
-document.getElementById("totalChapters").innerText=total;
 
-if(localStorage.getItem("shDark")==="true")
-document.body.classList.add("dark");
+/* =====================================================
+LESSON PAGE
+===================================================== */
+
+function lessonPage(index){
+
+currentChapter=index;
+
+
+const data=
+curriculum[currentGrade]
+[currentSubject]
+[index];
+
+
+hideScreens();
+
+document
+.getElementById("lessonScreen")
+.classList.add("active");
+
+
+document
+.getElementById("lessonSubject")
+.textContent=
+"Grade "+
+currentGrade+
+" • "+
+currentSubject;
+
+
+document
+.getElementById("lessonTitle")
+.textContent=
+data.title;
+
+
+/* Explanation */
+
+document
+.getElementById("explanation")
+.innerHTML=
+`<p>${data.explanation}</p>`;
+
+
+/* Concepts */
+
+document
+.getElementById("concepts")
+.innerHTML=
+data.concepts
+.map(
+item=>
+`
+<div class="concept">
+🧠 ${item}
+</div>
+`
+)
+.join("");
+
+
+/* Example */
+
+document
+.getElementById("example")
+textContent=
+data.example;
+
+
+/* Important */
+
+document
+.getElementById("important")
+.innerHTML=
+data.important
+.map(
+item=>
+`<p>✓ ${item}</p>`
+)
+.join("");
+
+
+/* Mistakes */
+
+document
+.getElementById("mistakes")
+.innerHTML=
+data.mistakes
+.map(
+item=>
+`<p>⚠ ${item}</p>`
+)
+.join("");
+
+
+/* Practice */
+
+document
+.getElementById("practice")
+.innerHTML=
+data.practice
+.map(
+(item,index)=>
+`
+<p>
+<b>${index+1}.</b>
+${item}
+</p>
+`
+)
+.join("");
+
+
+/* Quiz */
+
+loadQuiz(data);
+
+
+document
+.getElementById("chapterFill")
+style.width=
+"0%";
+
+
+window.scrollTo(0,0);
+
+}
+
+
+/* =====================================================
+QUIZ
+===================================================== */
+
+function loadQuiz(data){
+
+const quiz=data.quiz;
+
+
+document
+.getElementById("question")
+textContent=
+quiz.question;
+
+
+const container=
+document.getElementById("options");
+
+container.innerHTML="";
+
+
+document
+.getElementById("result")
+textContent="";
+
+
+quiz.options
+.forEach(
+(option,index)=>{
+
+const button=
+document.createElement("button");
+
+button.className="option";
+
+button.textContent=
+option;
+
+
+button.onclick=
+()=>checkAnswer(
+index,
+quiz.answer,
+button
+);
+
+
+container.appendChild(button);
+
+});
+
+}
+
+
+function checkAnswer(
+selected,
+correctAnswer,
+button
+){
+
+total++;
+
+
+localStorage.setItem(
+"nexoraTotal",
+total
+);
+
+
+const result=
+document.getElementById("result");
+
+
+if(
+selected===correctAnswer
+){
+
+correct++;
+
+
+localStorage.setItem(
+"nexoraCorrect",
+correct
+);
+
+
+button.classList.add(
+"correct"
+);
+
+
+result.textContent=
+"✅ Correct! Excellent work.";
+
+result.style.color=
+"var(--green)";
+
+
+const key=
+`completed_${currentGrade}_${currentSubject}_${currentChapter}`;
+
+
+if(
+!localStorage.getItem(key)
+){
+
+completed++;
+
+localStorage.setItem(
+key,
+"true"
+);
+
+localStorage.setItem(
+"nexoraCompleted",
+completed
+);
+
+}
+
+
+document
+.getElementById("chapterFill")
+.style.width=
+"100%";
+
+
+}else{
+
+button.classList.add(
+"wrong"
+);
+
+
+result.textContent=
+"❌ Not quite. Review the lesson and try again.";
+
+result.style.color=
+"var(--red)";
+
+}
+
+}
+
+
+/* =====================================================
+PROGRESS
+===================================================== */
+
+function progressPage(){
+
+hideScreens();
+
+document
+.getElementById("progressScreen")
+.classList.add("active");
 
 updateProgress();
-startQuiz();
+
+window.scrollTo(0,0);
+
+}
+
+
+function updateProgress(){
+
+document
+.getElementById("completed")
+.textContent=
+completed;
+
+
+document
+.getElementById("correct")
+.textContent=
+correct;
+
+
+let accuracy=0;
+
+
+if(total>0){
+
+accuracy=
+Math.round(
+(correct/total)*100
+);
+
+}
+
+
+document
+.getElementById("accuracy")
+.textContent=
+accuracy+"%";
+
+
+let totalChapters=0;
+
+
+Object.values(curriculum)
+.forEach(
+grade=>{
+
+Object.values(grade)
+.forEach(
+subject=>{
+
+totalChapters+=
+subject.length;
+
+});
+
+});
+
+
+let percentage=0;
+
+
+if(totalChapters>0){
+
+percentage=
+Math.round(
+(completed/totalChapters)*100
+);
+
+}
+
+
+document
+.getElementById("overall")
+.style.width=
+Math.min(
+100,
+percentage
+)+"%";
+
+
+document
+.getElementById("progressText")
+.textContent=
+completed+
+" of "+
+totalChapters+
+" available chapters completed.";
+
+}
+
+
+/* =====================================================
+SEARCH
+===================================================== */
+
+function searchChapter(){
+
+const query=
+document
+.getElementById("searchBox")
+.value
+.trim()
+.toLowerCase();
+
+
+if(!query){
+
+alert(
+"Type a chapter or topic first."
+);
+
+return;
+
+}
+
+
+for(
+const grade of
+Object.keys(curriculum)
+){
+
+for(
+const subject of
+Object.keys(
+curriculum[grade]
+)
+){
+
+const chapters=
+curriculum[grade][subject];
+
+
+for(
+let i=0;
+i<chapters.length;
+i++
+){
+
+const chapter=
+chapters[i];
+
+
+if(
+chapter.title
+.toLowerCase()
+.includes(query)
+){
+
+gradePage(
+Number(grade)
+);
+
+
+setTimeout(
+()=>{
+
+subjectPage(
+subject
+);
+
+
+setTimeout(
+()=>{
+
+lessonPage(i);
+
+},
+50
+);
+
+},
+50
+);
+
+
+return;
+
+}
+
+}
+
+}
+
+}
+
+
+alert(
+"No matching chapter found yet."
+);
+
+}
+
+
+/* =====================================================
+ENTER KEY SEARCH
+===================================================== */
+
+document
+.getElementById("searchBox")
+.addEventListener(
+"keydown",
+function(event){
+
+if(event.key==="Enter"){
+
+searchChapter();
+
+}
+
+});
+
 
 </script>
 
+
 </body>
+
 </html>
